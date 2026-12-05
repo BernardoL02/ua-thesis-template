@@ -1,0 +1,17 @@
+The paper studies the deployment of edge computing support for IoT systems and compares that aproach with the well known cloud based solution
+
+
+We all know that the growth of IoT devices and the desired to have evrything connected introduces critical concerns when it comes to privacy and security.
+The approach of using the computational power provided by cloud services its not always the best option specifically when we are talking abount critical systems due to the round-trip time required for data transmission between devices and the remote servers.
+
+
+This challenge brings us the need of moving the computational process from the cloud servers to a more local and reserverd device such as the edge gateway. This approach besides removing the latecy imposed by the cloud-based architecture, it enhances the data security by ensuring the raw collected data never leaves the edge gateway.
+
+
+The metrics used to compare the two approaches: End to End latency, CPU utilization, PacketDelivery Ration, Bandwidth usage
+
+And as expected all the metrics performed better in edge gateway solution
+
+
+https://omnetpp.org/download/
+https://github.com/openfaas/faas

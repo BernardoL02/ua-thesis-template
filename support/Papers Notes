@@ -1,0 +1,51 @@
+## Tech Stack ##
+
+XAI Technique --> Causal / Counterfactuals
+For the federated aggregation phase maybe highly compressed SHAP?
+
+lightweight Deep Neural Network for the FL pipeline
+
+## A Comprehensive Survey on Smart Home IoT Fingerprinting: From Detection to Prevention and Practical Deployment (2025) ##
+
+[x] - Abstract
+[x] - Introduction
+[x] - Figures and Tables
+[x] - Conclusion
+
+1. What is the problem & context?
+Now a day homes are full of Iot devices constantly interacting with the users and the environment. This lead to serious concerns about privacy because not like industrial or municipal IoT applications, where devices are often managed by skilled professionals, smarthome IoT devices typically are installed and maintained by end-users, who may lack the technical expertise to implement advanced security measures.
+
+2. What technical solutions are discussed?
+
+ - packet padding (adding dummy bytes)
+ - traffic injection (injecting artificial generated IoT traffic)
+ - traffic shaping (same time rate for different traffic)
+ - Hybrid (Injection + Shapping, etc)
+ - iPET (using GenAI)
+
+3. What is the fatal flaw or limitation?
+
+The datasets are limited to hours of traffic instead of months
+And mainly, the prevention mechanisms are static and rule-sabed obfuscation which is fragile agains an active adversary
+
+
+4. How does my thesis improve on this?
+
+Instead of relying solely on reactive, static network obfuscation, my thesis introduces a Proactive Privacy Dashboard that uses causal reasoning and Federated Learning to help users actively manage and mitigate these risks at the Edge Gateway.
+
+
+## AI-Driven Personalized Privacy Assistants: A Systematic Literature Review ##
+
+[x] - Abstract
+[x] - Introduction
+[] - Figures and Tables
+[] - Conclusion
+
+
+1. What is the problem & context?
+
+2. What technical solutions are discussed?
+
+3. What is the fatal flaw or limitation?
+
+4. How does my thesis improve on this?

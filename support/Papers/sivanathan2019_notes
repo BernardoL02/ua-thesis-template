@@ -1,0 +1,34 @@
+Main contrributions:
+- traffic Dataset
+- Análise das caracteristicas do tráfego
+- ML model to identify IoT devices,
+- Tradeoffs between speed and performance when deploying a classification framework in real time
+
+
+How can someone responsible for network security obtain visibility about IoT devices connected to the network, if every department of the organization can deploy theire own sensors and actuators.
+
+The authors state that using MAC addres and DHCP negotiation is not viable because MAC addresses can easily be sppofed by a malicious actor and they discover that half of the devices used in the research do not enable Host Name option in theire DHCP request.
+
+Characterizing IoT traffic is essential to detecting and mitigate cybersecurity incidents. It's widely known that IoT devices are an easy targe to infiltrate.
+
+Starting point is stablishing a machine learning framework using network traffic characteristics to define a default behavior od each IoT device on a network.
+
+
+Dataset:
+https://iotanalytics.unsw.edu.au/profiles.html
+
+Metrics used to characterize the devices based on their network activity:
+
+- Flow Volume
+- Flow duration
+- Average
+- Flow rate
+- Device sleep time
+
+
+With all the analysis done to the traffic they identified 8 key attributes. They are flow volume, flow duration, average flow rate, device sleep time, server port number, DNS queries, NTP queries and cipher suites.
+
+ Joy tool to convert the pcap to hourly basis flows.
+
+
+One interesting point when interpreting the Output of the classifier is that authors performed an UDP reflection and TCP SYN attacks which lead the classfier to drop confidence to less than 50%, which is a great indicator of anomaly. So if the classifier incorrectly classifies the device its a strong indicatior of anomolous behaviour

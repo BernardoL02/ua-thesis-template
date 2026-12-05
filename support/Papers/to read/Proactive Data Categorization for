@@ -1,0 +1,124 @@
+# Proactive Data Categorization for Privacy in DevPrivOps #
+
+Contibution: Framework for Privacy-sensitive Data Categorization (PsDC)
+
+It will analyse the behavior and make data inferences from multiple sources
+
+How it works?
+
+It uses a hierarquical, multi-tiered tree structure that encompasses direct data categorization, dynamic tags and structural attributes
+
+
+Can be used in privacy quantification models AND user centered design interfaces
+
+
+Privacy is a very subjective topic and letting users with diferent types of computer literacy manage their privacy settings without the right know how is dangerous.
+
+
+The emerge of Privacy Quantification frameworks allow the ingestion of software, systems, services, etc and as output their is a privacy indicator, that outcome from computing privacy levels using mathematical metrics or formal model. This allow both software developers and user to benefit from the quantification outcome, as it enables them to make informed privacy decisions.
+
+Because data is so diverse and varies depending on services and contexts, a static data categorization is not enough.
+
+The categorization considers its application in decentralized architectures and multiple data sources where PII can be inferred
+
+
+# Background #
+
+Every interaction on digital platforms generates data that identify individuals, potentially revealing intimate details about their lives if misused
+
+
+Even anonymized data can be vulnerable to techniques such as clustering analysis
+
+Reactive approaches during the SDLC can lead to vulnerabilities and disregard for user privacy.
+
+What existed was something that incorporates the core privacy concepts and relations, considering: organizational, risk, treatment, privacy. Which they referred data as personal or public.
+
+So authors identified
+
+How do we better define personal data from a technical perspective?
+
+
+# Proposed Privacy-Sensitive Data Categorization #
+
+Evolve existing data categories with PsDC focusing on technical details
+
+A user is represented by the data that directly identifies him and for the data from behavioral attitudes like social interactions.
+
+
+The two primary categories are:
+
+Data that directly identify individuals (name, age, username,..)
+This category is then subdivided into three categories (human , biological and devices), which then subdives into more specific data categories
+
+Thr other main category pertains to behavior analysis (actions and interactions) this includes, shopping patterns, digital footprint, etc ...
+
+Check out Table 2,3 and 4 (really important!!)
+
+All the tags use to charecterise data have different levels of detail, which of course with more specific characteristics we are more aware of the potential that some data has to reveal personal information.
+
+Considering the user as the center of data generation.
+
+Considering privacy preferences and influences are crucial due to high subjectivity associated with the privacy meaning and decisions, authors state that this consideration leaverage the framework with high dynamism thorugh the use of different weights for different data categories.
+
+
+A user might consider biometric data to be more sensitive than browsing history, and would assign a higher weight to the “biometric data” category within the framework. These weights can then be used to dynamically calculate the overall privacy level associated with data access or processing activities.
+
+Two functional models:
+
+One for automated data classification using PsDC, employing semantic and stream features to cluster and categorize data, particularly effective in IoT contexts
+
+Another for privacy quantification, which utilizes PsDC categories, sensitivity levels, and behavioral data to estimate privacy risks within data streams
+
+PsDC empowers users or privacy specialists to define the appropriate sensitivity level for each category, (But for smart homes the majority will be users that are non experts and probably low computer literacy so my ideas was to add XAI)
+
+Talk about Privacy enhance technologis limitations, because this methods primarily focus on minimizing fingerprinting and fall short when considering broader concerns like profiling and indirect inference.
+
+The use LLM for PII inference becomes a tangible concern.
+
+
+# Privacy Quantification with PsDC in DevPrivOps #
+
+
+
+Because privacy is a broad and subjective concept, which makes it imperative not to assign static sensitivity levels to categories, but also to provide the framework(PsDC) for users or privacy specialists to assign the privacy level for privacy quantification.
+
+On the left we have a way to attriute weights to data, which cam then be considered during privacy calculations, tanking advantage of the PsDC.
+
+When combining multiple data sources it is possible to infer PII.
+So PsDC could also help understand how much fingerprintign some quasi-identifiers could lead to.
+
+At the right side the PsDC framework can calculate the possibility of privacy breach which can enhance micro service architecture by restricting the communication between different services based on the output of the quantification
+
+# Network Data Communication with PsDC #
+
+PsDC can be applied to current network topologies helping to enhance privacy close to que data source.
+
+By being able to classify data at the network edge, data processors can prioritize security measures for the most sensitive data categories.
+
+Conversely, low-risk data can benefit from more relaxed security measures, optimizing resource allocation within the smart home system.
+
+Because edge data are often diverse and can be combined with external sources, it is essential to comprehend the evolving privacy implications.
+
+A dynamic approach enables uninterrupted assessment of data sensitivity at the edge, understanding the privacy requirements for data inference or combinations and implementing appropriate security controls.
+For instance, with network flow streams, log analysis and data categorization based on various sensitivity levels become crucial to determine when PII is being obtained from non-critical data.
+
+PsDC assists in this by offering a wide range of different PII categories in a structured hierarchy that places the user at the center of the categorization. The additional dynamic data types and subtypes introduce a dynamic nature to the categorization.
+
+PsDC can be utilized when integrating a new device into an existing network of interconnected smart devices. Based on the device’s function, the data it collects should be categorized according to PsDC categories. The device should then only be enabled in cases where user privacy is not compromised, leveraging the analysis of the PQ model’s output.
+In addition, the categories of data processed by the smart device help select the most appropriate device. In cases where a device has multiple functions but we only need one, for example, we can use privacy-based categories to identify and restrict data storage to only the required data.
+
+
+# Human-Centric Design Interfaces with PsDC #
+
+User-friendly interfaces are fundamental to allow users intuitively understand the categories of data collected and express their preferences. This contribute to addressing the lack of data flow transparency.
+
+The leaverage of PsDC allows more informed consent, because users do not need to work directly with extensive and hard to understand privacy policies
+
+To achieve this, we first need to conduct a user research study to understand how to effectively depict the information about the data collected and their corresponding categories. It is crucial to present data categories, types, and subtypes in a simple and intuitive manner that any user can comprehend to understand the privacy risk.
+
+Possible option is a privacy scale (based on numbers, colors, or letters)
+
+The authors recommend gathering opinions from diverse users to incorporate their feedback.
+
+
+

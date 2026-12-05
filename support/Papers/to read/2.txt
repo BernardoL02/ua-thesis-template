@@ -1,0 +1,25 @@
+Objective: What problem does the paper address?
+
+The paper does a systematic literature review to help understande the common vocabulary and better compare, categorize and analyze the different AI-driven PPA solutions
+
+Draw insights and lessons for future assistants and
+to formulate better recommendations for research, design,
+and development of AI-driven PPAs.
+
+Approach: What architecture, model, or methodology does it propose?
+
+
+
+Findings: What did the authors actually demonstrate?
+
+
+
+Limitations: What limitations do the authors acknowledge, and what can you establish from their methodology?
+
+
+
+Relevance: How does it relate to your proposed system?
+
+
+
+Research-gap evidence: Which of your claims does it support, weaken, or leave unanswered?

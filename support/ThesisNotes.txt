@@ -1,0 +1,62 @@
+Its is not a saturated niche
+
+## Overview ##
+
+We already have this Personalized Privacy Assistants, but they are not transparant in theire decisions, they do not explain why they took some decision, and were the metric that lead to that decision came from
+
+Iot device generates data (Cloud upload, voice command active, motion detected...)
+Because we are not interested in every event we will use the Raspberry Pi
+It will map which devices exist, permissions, cloud communications, frequency of uploads
+Creation of a profile for each device, and for each home, so that we can use the home profile for crossing information between device profile
+
+Convertion of the profile into features for the model [1,1,0,1,20,1]
+
+Create the labels [1,1,0,1,20,1] --> Risk:High
+Q1: What will we consider high risk?
+
+# Training the model #
+
+We use Federated learning to create a local model so we do not need to send to the remote server (biggest model) the behavior of the local devices?
+
+# User Interface #
+
+XAI --> Front end intelligence, it will tell the user why some action is a security risk
+
+# Some questions #
+
+Dataset problem maybe should be moved to an earlier step no?
+Problems with encrypted traffic? Would i be able to extract the events in order to be understandable to the FL model? (Probably doing like flow level features like with  Encrypted Traffic Analysis)
+
+## First Steps ##
+
+1) Search for relevant litterature (Federated Learning IoT Smart Home, Explainable AI privacy assistants, Edge computing privacy risk models)
+
+2) Define the features that actually calculate the privacy risk
+
+3) Find the dataset that has this features
+
+4) Define the metrics that lead to a privacy risk
+
+
+
+## Problems to Solve ##
+
+Dataset Problem:
+    - Finding a high-quality, modern public dataset that includes both IoT network traffic and user privacy preferences
+
+Scope:
+    - Building an FL pipeline,
+    - Implementing XAI,
+    - Designing a UI dashboard
+    - Running a human-user study
+
+FL + XAI complexity:
+    - The XAI will report to the user based on the local model knowledge or will use also the model created with the combination of all local models ("The community flagged this device, and your local usage confirms it")
+
+
+## When reading the paper ##
+
+what privacy definition they used
+what FL aggregation scheme
+what XAI method
+did they run a user study on the explanations, or just build the model?Wh

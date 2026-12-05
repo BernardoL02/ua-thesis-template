@@ -1,0 +1,49 @@
+pode a incorporação de XAI na gestão de privacidade de redes domésticas ajudar o utilizador a tomar melhores e mais informadas decisões?
+
+Quem é o atacante?
+Qual o cenário?
+Quais os Assets?
+Capacidade do atacente?
+
+
+STRIDE
+
+
+Garantir que no estado da arte a apresentação do nicho onde a minha research se encaixa está explicito e não apenas tecnologias e implementações
+
+
+Descrever o trabalho, mas nas limitações no trabalho, conclusões, e fazer a relação entre papers
+Sumarizar os artigos, mpodemos sempre acrescentar diferentes ideais e propostas, mas relacionar informação entre papers (APRESENTAR ONDE OS PAPERS FALHAM!!) --> Para criar o nosso research scope
+
+
+Todas as afirmações escritas (isto faz isto, ou isto consegu fazer aquilo) têm de ser fumdamentadas (ou eu vou escrever e provar a afirmação, ou alguém já o fez (citações))
+
+====================================================================================================================================================================================================================000
+
+
+===== Questions =====
+
+What Is the deliverable? Is the dashboard? Is proving that the FL decentralized architecture can run on the Raspberry pi and get the work done?
+
+===== Threat Model + scope =====
+
+    Assets: data flow
+            prefil de cada user
+    Adversary: ISP
+               eavesdropper
+    Assumptions: Assume that the local Edge gateway is physically secure and trusted by the users
+
+    Scope: Focuses on architectural privacy.
+           Physical security of the Raspberry Pi and the underlying cryptographic security of the Wi-Fi network is out of scop
+
+===== Research Question =====
+
+Does integrating Explainable AI into a Federated Learning based privacy dashboard improve user trust and decision making efficiancy compared to a black-box baseline, while maintaining acceptable latency and accuracy on Edge Gateways?
+
+Can a decentralized FL architecture deployed on a Raspberry Pi Edge Gateway maintain profiling accuracy within [acceptable margin] of a centralized cloud baseline, while providing XAI justifications under [specific latency budget]?
+
+==== Help ====
+
+Acho que o que falta na tabela são papers que efetivamente me irão permitir jsutificar o research gap e o scope da tese. Penso que a escolha da literatura foi feita muito a pensar no tópico como um todo, ou seja, desde a definição do modelo de privacidade e risco, arquitetura do FL, escolha e integraçao de XAI, desenvolvimento da dashboard e o estudo com o impacto entre "black box" approach e a abordagem com justificações da XAI
+
+

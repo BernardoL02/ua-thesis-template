@@ -1,0 +1,123 @@
+What is the expectation of privacy every individual should have?
+How complex is implementing effective privacy protections covering may branches?
+
+Digital privacy model that puts individuals expectations first
+
+# Intro #
+
+The manjority of the regulations aim for enterprise or government perspective rather than the consumer data perspective.
+
+The rapid advancement of technology places the security of data at risk because of monetary benefits. Thinking only in wealth benefits leads to instances where personal information is gathered and used without out knowledge or consent.
+
+The absence of well-defined regulations pertaining to data protection often exposes individuals to potential risks, as their data can be used to gain extensive insights into their personal lives and potentially subject them to unjust treatment.
+
+Individuals must comprehend the ways their personal information are used, as well as be educated on the necessary precautions for maintaining online safety.
+
+# Background #
+
+There have been multiple milestones and events that shaped privacy rights GDPR, CCPA etc.
+
+There are several potential risk to digital privacy that individuals should be aware of. Dta breaches, cyber fraud, stole identities, etc.
+
+Private data exposure has also been a primary cause of indentity theft and cybercrime against innocent victims.
+
+
+Privacy can be classified into three primary domains
+1) Communication privacy (encryption)
+2) information privacy (Legislation)
+3) individual privacy (diverse)
+
+
+Companies should be more transparent about the collection and processing of personal information. (Ensure in some way that privacy laws are being followed)
+
+# Expectations of Privacy #
+
+Identities: Personal attributes that identify individuals, such as names, email addresses, and identification numbers.
+
+Behaviors: Patterns of individual actions, such as browsing history and purchasing history.
+
+Inferences: Conclusions drawn by people or AI/ML algorithms about individuals, including their preferences, interests, and profiles.
+
+Transactions: Activities undertaken in social or economic settings, including financial transactions and interactions on social media.
+
+Confidentiality and integrity: Protecting personal information and ensuring that identities, behaviors, inferences, and transactions remain private and reliable.
+
+Access and observability: The ability of individuals or other parties to access and observe information, activities, and transactions.
+
+These characteristics help explain what individuals expect to be protected when using digital services. For example, social media platforms may collect large amounts of user data for targeted advertising without providing sufficient transparency about how that data is used, stored, or protected.
+
+# Influences on Expectations of Privacy #
+
+The IEEE Digital Privacy Model identifies seven environmental influences that affect how digital privacy is implemented:
+
+Technical: Encryption, data anonymization, secure data storage, etc.
+
+Regulatory: Industry rules, government oversight, and enforcement mechanisms, such as GDPR and CCPA.
+
+Economic: The costs of implementing privacy solutions and the financial consequences of data breaches.
+
+Legislative: The development of laws that address privacy concerns, such as COPPA and Canada's Personal Information Protection and Electronic Documents Act (PIPEDA).
+
+Legal: Legal standards and rights that protect individuals, such as the right to access personal data and the right to be forgotten.
+
+Individual: Personal privacy boundaries and choices, including social media privacy settings and the use of virtual private networks (VPNs).
+
+Societal and cultural: Social values and cultural norms that influence how individuals view privacy and data sharing.
+
+These seven influences interact with the six characteristics of privacy expectations. Therefore, protecting digital privacy requires more than technical solutions or compliance with regulations. Organizations must also understand and respect individuals' expectations.
+
+# Digital Privacy Concept Map #
+
+The Digital Privacy Concept Map was proposed by the IEEE Digital Privacy Initiative to illustrate the complexity of digital privacy and how its different components are connected.
+
+The concept map is organized hierarchically into three tiers:
+
+Tier 1 – Main components
+
+Verified information management: Ensuring that information is accurate, credible, and properly managed.
+
+Ethics and compliance: Following ethical principles and legal obligations related to data protection, while considering individuals' preferences regarding how their information is used.
+
+Education and implementation: Educating individuals and organizations about digital privacy and implementing policies, technologies, and practices that protect personal data.
+
+Tier 2 – Key subareas
+
+This tier expands on the main components and includes data verification, access controls, regulatory standards, ethical frameworks, awareness programs, and training initiatives.
+
+Tier 3 – Practical implementation
+
+This tier focuses on specific actions and strategies, including encryption protocols, audit trails, compliance with regulations across different jurisdictions, transparency obligations, data breach response exercises, and privacy policies.
+
+The three tiers connect general privacy principles to practical implementation. Together, they help individuals and organizations understand the different requirements involved in protecting digital privacy.
+
+Implementing effective privacy protections is complex because organizations must address technical, ethical, legal, regulatory, economic, and educational challenges simultaneously. Different countries also have different privacy laws, making compliance more difficult for international organizations.
+
+# IEEE Digital Privacy Model #
+
+The IEEE Digital Privacy Model reframes digital privacy by placing individuals and their expectations at the centre.
+
+It combines the six characteristics of privacy expectations with the seven environmental influences to help organizations identify gaps in their people, processes, and technologies.
+
+The model aims to ensure that digital privacy solutions are designed around the information individuals expect to keep private, rather than focusing exclusively on organizational objectives or legal compliance.
+
+# Future of Digital Privacy #
+
+The increasing use of artificial intelligence and machine learning creates new privacy challenges because these technologies can analyze large amounts of personal data and predict individuals' behaviors, preferences, and interests. This can lead to privacy violations, biased outcomes, and decisions that negatively affect individuals.
+
+The expansion of smart devices, the Internet of Things (IoT), and 5G/6G networks also increases the amount of data collected about individuals. Devices such as smart lights can reveal information about household routines and personal behaviors.
+
+Blockchain technology may support secure and distributed data sharing, but emerging technologies still require appropriate privacy protections and access controls.
+
+To address these challenges, stronger data protection laws, privacy-enhancing technologies, transparent data practices, and explainable AI systems are needed!!!!
+Organizations must be held accountable for their data practices, while individuals need better education about privacy settings and online safety.
+
+# Conclusion #
+
+Digital privacy is becoming increasingly complex as technology advances and more personal information is collected, stored, and analyzed.
+
+Effective privacy protection requires a combination of robust legislation, technical safeguards, organizational accountability, transparency, and public education.
+
+The IEEE Digital Privacy Model provides a framework for understanding the different factors that influence privacy and for developing solutions based on individuals' expectations.
+
+Ultimately, digital privacy should not be considered only from the perspective of enterprises or governments. Individuals must remain at the centre of privacy decisions, and their rights and expectations must be respected.
+

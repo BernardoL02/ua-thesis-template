@@ -1,101 +1,1056 @@
-\chapter{Capítulo de Demonstração}
-\label{chap:demonstration}
+\chapter{State of the Art}
+\label{chap:SoA}
 
-\begin{introduction}
-Este capítulo foi criado por um modelo de Inteligência Artificial para demonstrar as várias funcionalidades disponíveis neste template de \LaTeX{}. 
-\end{introduction}
+This chapter presents the current state of the art in user privacy management, with particular emphasis on smart-home environments and on the approaches proposed to help individuals understand, evaluate and control how their personal data is collected and shared by connected devices.
 
-O capítulo foi concebido para ser um guia prático para estudantes, apresentando elementos comuns de uma tese, como formatação de texto, citações, figuras, tabelas e listagens de código. O objetivo é fornecer exemplos claros que possam ser facilmente adaptados para o seu próprio trabalho.
+Section \ref{sec:smartHomes} introduces smart home as mine for data, in which connected devices share information with all other close devices or external services, without their owners have the deserved transparency about those shares.
+Section \ref{sec:whatIsShared} follows up with studies that characterise what devices actually send, and to whom. Because a flow can be routine for a device and still be unwanted by its owner, Section~\ref{sec:whatIsAcceptable} examines how the acceptability of data flows has been defined, and how it varies across contexts and individuals.
+Building on this, Section \ref{sec:privacyManagementAndLimits}  reviews user-centric approaches to privacy management and their limits. Because users cannot realistically judge every flow themselves, these limits motivate the delegation of decisions to \ac{ppa}, discussed in Section \ref{sec:rppas}. 
+As such assistants can only act on the information available to them, Section \ref{sec:inputForPPAs} analyses how PPAs reach their decisions and shows that they mostly act on observed flows or inferred information. Section \ref{sec:DataTypeSharingTools} therefore reviews approaches that assess the traffic devices actually generate at the network level.
+Finally, Section \ref{sec:CrossRefAndResearchGap} compares these bodies of work and identifies the research gap addressed by this dissertation.
 
-\section{Estrutura do Documento}
-Uma tese é tipicamente estruturada em capítulos, secções e subsecções. Isto ajuda a organizar o conteúdo de forma lógica e facilita a navegação para os leitores.
+\section{Smart home as a data ecosystem}
+\label{sec:smartHomes}
 
-\subsection{Secções e Subsecções}
-Pode criar secções usando o comando \verb|\section{}| e subsecções com \verb|\subsection{}|. Para um aninhamento mais profundo, \verb|\subsubsection{}| também está disponível. O template tratará automaticamente da numeração e adicioná-los-á ao índice.
+Internet of Things (IoT) devices, which connect over technologies such as Wi-Fi and Bluetooth, now make up the largest share of the world's connected devices. According to Ericsson figures reported by \citet[p.~50]{kemp2025}, they number 17.4 billion, or 52.0\% of all connected devices.
+Global Web Index survey data show that 17.8\% of internet users aged 16 and over owned some form of smart-home device in the second quarter of 2025 \cite[p.~237]{kemp2025}.
+These devices do not communicate only with their manufacturers. Analysing traffic from 25,123 devices belonging to 5,413 users, \citet{jakaria2024} demonstrated that devices contact more third-party or support-party domains than first-party ones.
+In their classification, first-party endpoints belong to the device manufacturer, support-party endpoints provide cloud or content-delivery services, and third-party endpoints are any other organisation, including advertising and analytics services.
+Exposure to third parties is not limited to complex devices, low-end devices such as smart plugs, switches and bulbs also communicate with third-party services, and surveillance devices such as cameras and doorbells, which send the most upstream data per second of any category, transmit a considerable amount of it to third parties, including advertising and analytics services.
+Devices with the same functionality also have different levels of exposure. A Samsung camera in the dataset sent data to support and third parties, whereas a SimpliSafe camera communicated only with first-party domains.
+Because the dataset does not include traffic payloads, these results show which parties devices contact, not what data they send.
 
-\subsubsection{Uma Nota sobre Rótulos (Labels)}
-É uma boa prática adicionar um \verb|\label{}| após cada capítulo, secção, figura e tabela. Isto permite referenciá-los no texto usando \verb|\ref{}| ou \verb|\autoref{}|, que gera automaticamente o tipo de referência correto (por exemplo, "Capítulo 1", "Figura 2.3"). Por exemplo, este capítulo é o Capítulo~\ref{chap:demonstration}.
 
-\section{Citações e Bibliografia}
-Citar as suas fontes corretamente é crucial. Este template usa \texttt{biblatex} para a gestão da bibliografia. Pode adicionar citações de várias maneiras. Por exemplo, pode citar uma fonte entre parênteses, como as normas da Universidade de Aveiro~\cite{modelos}.
+A testbed of 49 devices, showed that around 97\% of IoT traffic was periodic background activity, and that third parties accounted for 15.0\% of the destinations of these periodic events, against 6.4\% for events triggered by user actions. The authors conclude that periodic activities are more often associated with third parties.
+Smart-home platforms are also typically closed systems, which leaves poor visibility into how devices behave \cite{hu2023}.
 
-Aqui estão alguns comandos de citação comuns:
-\begin{itemize}
-    \item \verb|\cite{chave}|: Para uma citação parentética, e.g.,~\cite{modelos}.
-    \item \verb|\citet{chave}|: Para uma citação textual onde o autor faz parte do texto.
-    \item \verb|\citeauthor{chave}|: Para obter apenas o(s) autor(es).
-    \item \verb|\citeyear{chave}|: Para obter apenas o ano.
-\end{itemize}
+Without that visibility, users rely on indirect cues and on workarounds. In an interview study of 40 smart-home adopters, participants who trusted manufacturers to protect their privacy and security often did so because of the company's perceived competence, based on its size or reputation.
+The mitigations participants reported were often simple or non-technical, such as avoiding sensitive conversations near virtual assistants, keeping devices with cameras or microphones out of private rooms, or unplugging devices when not in use~\cite{haney2021}.
+How users judge their devices also differs by device category. In a survey of 401 US smart-home users, each answering about one of five categories, overall levels of concern did not differ significantly between categories, but voice assistants were rated the least secure and privacy-protecting, their users felt significantly less able to protect their privacy than users of any other category, and users of security devices more often trusted the manufacturer to protect their privacy than users of lighting or voice assistants \cite{haney2025}.
 
-\section{Figuras e Tabelas}
+Section~\ref{sec:whatIsShared} follows these by presenting whether they are needed, what they are used for, which data they carry, and what users are told about them.
 
-\subsection{Inclusão de Figuras}
-As figuras são essenciais para visualizar dados e conceitos. Pode incluir imagens usando o ambiente \texttt{figure} e o comando \verb|\includegraphics|. A Figura~\ref{fig:placeholder} mostra um exemplo. Lembre-se de usar imagens de alta qualidade e fornecer uma legenda descritiva.
+\section{Privacy risks: what devices actually send}
+\label{sec:whatIsShared}
 
-\begin{figure}[H]
+Section~\ref{sec:smartHomes} showed which parties smart-home devices contact. Measurement studies have gone further and asked whether these flows are needed, what they are used for, which data they carry and what users are told about them.
+
+\citeauthor{mandalari2021} \cite{mandalari2021} tested whether the destinations contacted by 31 devices in five categories (cameras, home automation, smart hubs, smart speakers and video streaming devices) were required for a characteristic function of each device, by blocking each destination in turn and checking whether the function still worked.
+Sixteen of the 31 devices contacted at least one destination that could be blocked without breaking that function, with up to 11 for a single device, and for most devices the same destinations were non-required across the other functions tested.
+Non-essential traffic was not limited to devices with third-party apps or advertising. Cameras contacted up to six non-required destinations, and a TP-Link smart plug contacted three while needing only one.
+In the devices tested, every third-party destination was non-required, but most non-required destinations belonged to the manufacturer and, judging by their names, served logging, diagnostics and configuration.
+The authors note that such first-party activity unrelated to a device's main function may serve legitimate purposes, such as firmware updates, or the collection of device and user data.
+Only a small amount of data was sent to non-required destinations, but the authors point to prior work showing that even small payloads can reveal a device's presence, its status and basic sensor data.
+Existing blocklists, which mainly target websites and smart TVs, were inadequate for this traffic because 91\% of the non-required destinations appeared on none of the four blocklists examined.
+In the testbed of \citeauthor{hu2023}\cite{hu2023} the destinations of essential and non-essential lists published by \citeauthor{mandalari2021} were used. The 22 destinations that appeared on the non-essential list were all associated with background events (16 periodic and 6 aperiodic) rather than user actions, although periodic traffic also included essential destinations for most of the devices the two studies had in common. The authors conclude that, in their dataset, background traffic tends to be non-essential compared with traffic caused by user actions.
+
+\citet{iqbal2023} audited the Amazon Alexa ecosystem by installing and using the top skills of several categories on Echo smart speakers, each category under its own interest persona.
+Almost all skills (99.11\%) contacted Amazon, which mediates the communication between skills and users, and 6.89\% also contacted third parties, among them advertising and tracking services.
+To learn how the data was used, the authors compared the offers and ads served to each persona on the web with those served to a control persona that had not interacted with any skill.
+They found evidence that Amazon inferred interests based on metadata from user's interactions with the speaker and used them to target ads. After the interaction, the offers were significantly higher than those of the control group for six of the nine personas, and the individual offers for one of the personas were 30 times the control group’s average.
+
+In smart TVs, \ac{acr} periodically captures what is on the screen and matches it against a content library to identify what is being watched, it is built into the TV's operating system and run by the platform itself rather than by third-party apps.
+\citet{anselmi2024} note that prior research had studied third-party tracking in smart TVs but not this second-party tracking by the platform.
+Testing Samsung and LG TVs in the UK and the US, they observed \ac{acr} traffic when the TV showed linear broadcasts and even when it was used only as an external display over HDMI, but not when streaming from third-party apps such as Netflix and YouTube.
+Opting out of the TV's advertising and tracking options stopped all traffic to \ac{acr} servers, but being opted in was the default when setting up the TV.
+
+
+A later and larger study did not find the opt-out equally effective.
+\citeauthor{mammadov2027}\cite{mammadov2027}  measured twelve smart TVs running the eight operating systems that account for about 95\% of the US market (Samsung's Tizen, LG's webOS, Roku OS, Amazon's Fire OS, Google TV, Vizio's SmartCast, VIDAA and Xumo), with \ac{acr} both opted in and opted out.
+Of these, only Xumo did not use \ac{acr}.
+Opting out fully suppressed traffic consistent with \ac{acr} on four of the seven systems, among them LG's webOS.
+On Samsung's Tizen, however, such traffic remained in more than 60\% of the evaluated scenarios after opt-out, and on a Vizio TV a content-correlated endpoint kept receiving traffic in every opted-out scenario.
+The authors treat this as suspected \ac{acr} activity, since encryption prevents them from confirming what the traffic contains, and they describe the opt-out finding of \citeauthor{anselmi2024} as correct in general but with exceptions.
+
+Which data a flow carries is harder to establish. Most \ac{iot} traffic is encrypted and most \ac{iot} systems are closed, so it is infeasible to infer exactly what information a connection exposes using black-box techniques \cite{mandalari2021}.
+Studies that observe network traffic therefore see destinations but not payloads \cite{iqbal2023,anselmi2024}, and \citeauthor{jakaria2024}\cite{jakaria2024} present their findings as an upper bound on potential privacy risks, because they cannot tell whether, or which, sensitive data is shared.
+
+Where traffic is not encrypted, its content can be read directly, and two of the TV platforms studied by \citeauthor{mammadov2027} sent viewing data in this way.
+A VIDAA television transmitted its \ac{acr} data via an unencrypted protocol, along with a unchangeable device identifier, the input source, the tuner channel and the name of the app in use.
+In the case of a proprietary app, the “app name” field contained the titles of the programs being watched, and the categories assigned to the content included religious, political, and health topics.
+Since the \ac{acr} server accepted connections without authentication, the authors were able to collect more than 57 million \ac{acr} results from over one million TVs in about three hours. Since then, authentication has been added, but the data continues to be sent in plain text.
+On Vizio’s SmartCast system, the titles of programs watched on the platform’s own streaming service appeared in unencrypted DNS queries, regardless of the \ac{acr} opt-out setting, so any observer along the way could reconstruct an ordered viewing history.
+
+Even when traffic is encrypted, its metadata reveals device behaviour and user activity.
+\citeauthor{hu2023}\cite{hu2023} modelled device behaviour from network traffic alone, most of it encrypted, without access to devices or platforms, and classified user actions with 98.9\% accuracy across 30 devices, although paired actions with identical traffic, such as switching a device on or off, were often indistinguishable.
+\citeauthor{yu2024}\cite{yu2024} demonstrated that traffic metadata alone, of the kind visible to internet service providers, other observers along the path, and third parties, allowed machine learning models to detect 13 household activities, including talking to Alexa, walking around the house, and the presence of a baby, with \ac{mcc} ranging from 0.909 to 1.000 for the best model per activity.
+
+
+Privacy policies are expected to tell users how their device data is collected and shared, but \citeauthor{manandhar2022} found gaps in their availability, content and coverage.
+Studying 596 vendors integrated with the seven most popular smart-home platforms, covering 2,442 devices, they could obtain a policy that applied to the vendor's smart-home devices for only 48.99\% of vendors, and 10.57\% had no privacy policy at all.
+Analysing 284 device policies, only 24.64\% discussed sharing device data, and only about a third of those named at least one receiver. A quarter of the policies that described device data precisely covered only some of the vendor's devices.
+
+The apps that control these devices show a similar pattern. \citeauthor{ahmad2022} statically analysed the code of 1,489 Android apps that interact with or manage IoT devices, including wearables, and compared the sensitive data flows they found with each app's privacy policy.
+Of the 532 apps with sensitive external data flows, 408 (76.7\%) had at least one flow that the policy did not disclose, or disclosed incorrectly, and almost all of these inconsistencies were omissions.
+Almost half of the apps (49.6\%) had at least one undisclosed flow to third parties, and 63.4\% of the flows involving health and wellness data did not match the policy.
+Because the analysis is static, these are flows present in each app's code rather than flows observed on the network.
+
+Disclosures for smart speakers and TVs are similarly incomplete. Only 2.2\% of the Alexa skills studied by \citeauthor{iqbal2023}\cite{iqbal2023} clearly disclosed the endpoints that collected data.
+On five of the eight TV operating systems studied by \citeauthor{mammadov2027}\cite{mammadov2027}, traffic consistent with \ac{acr} appeared when content came in over HDMI, yet the privacy policies of three of those systems did not address HDMI input. None of the systems mentioned the service that exposed viewing titles in DNS queries in its privacy policy, settings or opt-out controls.
+
+
+Destinations in these studies are labelled as first, support or third parties according to the organisation behind them, and as advertising or tracking services using filter lists \cite{jakaria2024,iqbal2023}.
+\citeauthor{mandalari2021}\cite{mandalari2021} classify a destination as non-required with respect to a device function. Their blocking system, IoTrimmer, runs on the home router and aims to block such destinations with little or no user configuration.
+In PrivacyGuard, the defence proposed by \citeauthor{yu2024}\cite{yu2024}, the user's setting controls how strongly traffic is obfuscated against outside observers.
+On smart TVs, the user's choice is whether to opt out of \ac{acr}, which stopped traffic related to \ac{acr} on some TVs and not on others \cite{anselmi2024,mammadov2027}.
+Whether a given flow is a privacy problem, and for whom, is the subject of Section~\ref{sec:whatIsAcceptable}.
+
+
+\section{What makes a data flow acceptable}
+\label{sec:whatIsAcceptable}
+
+
+Section~\ref{sec:whatIsShared} showed who receives the data that smart-home devices send, what it is used for and, in a few cases, what it contains, but not whether a given flow is a privacy problem.
+Contextual integrity offers a standard for that judgement.
+\citeauthor{nissenbaum2004}~\cite{nissenbaum2004} argues that no context, whether a medical consultation, a friendship or a courtroom, is free of informational norms, and that these norms draw on sources such as history, culture, law and convention.
+Norms of appropriateness determine what information is fitting to reveal in a given context. Health details are appropriate, even expected, to share with a doctor, whereas religious affiliation is not expected to be shared with an employer.
+Norms of flow determine how information may move from one party to another.
+A privacy violation occurs when one of the norms is breached, and information revealed in one context remains tagged with that context and is never ``up for grabs''.
+
+
+
+Subsequent studies define contextual integrity by describing each information flow using five parameters: the sender, the information type, the subject, the destination and the purpose, which dictates the condition under which the information is transferred.
+The acceptability of these flows is generally assessed through questionnaires based on hypothetical scenarios, in which participants evaluate different situations in which the parameters are systematically altered.\cite{abdi2021}.
+These parameters match what the studies in Section~\ref{sec:whatIsShared} reported: the parties that receive device data, the types of data sent and the purposes, such as advertising, for which it is used.
+
+\citeauthor{frik2025}~\cite{frik2025} applied this approach to the smart home.
+In one of their scenarios, participants imagined being a housemate in a shared rental where another housemate had installed a camera in a common space, and judged how acceptable it would be for video of them to be shared with different recipients for different purposes.
+The identity of the video’s recipient influenced the participant's assessments, since sharing it with employees of a third-party company was 77\% less likely to be considered acceptable than sharing it with the device’s owner.
+
+
+Studies that apply contextual integrity to smart homes have assessed which of these parameters carry the most weight in people's judgements.
+
+\citeauthor{abdi2021}~\cite{abdi2021} surveyed 1,738 participants on 120 scenarios involving smart home personal assistants. Who receives the data was the most influential variable. For recipients outside the household, such as the assistant's provider and third-party skills, the transmission principle, that is, whether a purpose or condition was stated, came next, and flows with no stated purpose or condition were generally unacceptable. Advertising agencies were the least acceptable of these recipients, and sharing with them was rated very low regardless of the other parameters and of participants' personal characteristics. Some data types, such as banking and email, also led to very low acceptability in most scenarios, whatever the recipient and whether a purpose was given.
+
+\citeauthor{frik2025}~\cite{frik2025} surveyed 761 US participants about data collected from people in the home and found that recipients and purposes mattered most. Compared with sharing with the device owner, sharing with the device manufacturer's employees had 59\% lower odds of being judged acceptable. Using data to monitor work had 82\% lower odds than using it to keep people in the home safe, and even troubleshooting or improving the device had 50\% lower odds. Interaction logs had 19\% higher odds of being judged acceptable than audio recordings, while video and audio did not differ significantly, and sharing data from a smart speaker had 43\% lower odds than sharing data from a camera. Whether participants were asked to take the role of the device owner or of another person in the home made no significant difference.
+
+\citeauthor{zhang2026}~\cite{zhang2026} combined a survey of 412 participants in China, including current and potential users of smart home personal assistants, with 40 interviews. They measured perceived privacy risk rather than acceptability and drew on privacy boundary theory instead of contextual integrity. Perceived risk rose when data left the home, across all data categories, and rose again when data was shared beyond the provider with third parties, although some risk was perceived even for sharing within the provider. Anonymisation did little to reduce the risk perceived for third-party sharing, which the authors attribute to users' distrust of unknown parties. Data leaving the home was less concerning when the crossing was functionally necessary, such as sharing location for ride-hailing, whereas flows that did not fit their context raised perceived risk. As one interviewee put it: ``It doesn't make sense for my smart lightbulb data to end up with an insurance company, even if anonymized.''
+
+Although they differ in method, all three studies found that who receives the data shapes the judgement, and that the purpose of a flow and the type of data also matter \cite{abdi2021,frik2025,zhang2026}.
+The network studies reviewed in Section~\ref{sec:whatIsShared} observe these parameters in an uneven manner. The recipient is the parameter they can partly see, since destinations can be mapped to the organisations behind them \cite{jakaria2024}. The purpose of a flow is at best inferred, for instance by labelling destinations as advertising or tracking services with filter lists \cite{iqbal2023}. The type of data a flow carries is what encryption hides \cite{mandalari2021,jakaria2024}.
+
+
+NEED REVIEW/Word checking
+
+The studies discussed above provide insight into what participants consider acceptable, but individual judgements do not necessarily reflect shared social norms.
+The research findings themselves reveal this variation. When personal characteristics were incorporated into the model, greater familiarity with smart devices was associated with higher acceptance, while concern about the collection of one’s own data was associated with lower acceptance~\cite{frik2025}.
+\citeauthor{abdi2021}~\cite{abdi2021} likewise found that higher privacy concern and older age lowered acceptability. Their regression models, which combined the contextual parameters with participant's personal characteristics, classified about 73\% of judgements correctly, and the authors considered them not accurate enough to determine whether a particular flow should be allowed in practice.
+
+\citeauthor{flemings2026}~\cite{flemings2026} examined whether a person's own earlier decisions predict their judgements better.
+Using large language models to judge data-sharing requests on the dataset of \citeauthor{abdi2021} and on a dataset from an educational context, they found that grounding judgements in each person's prior decisions improved them over relying on general privacy norms, in some cases by up to 50\% in the F1 score for appropriate judgements.
+These judgements were still made on hypothetical scenarios rather than on real flows.
+
+Interviews with smart-home owners point the same way.
+Among the 40 adopters interviewed by \citeauthor{haney2021}~\cite{haney2021}, 28 expressed personal concern about privacy, to varying degrees, while in 24 cases participants did not value the information their devices collected, believing they would not be a worthwhile target.
+Unconcerned participants often showed privacy resignation, believing that their data was already available by other means and that there was nothing they could do about it.
+The question that arises next is whether the fact that we accept what these devices typically do, means that we consider it acceptable.
+
+\citeauthor{nissenbaum2004}~\cite{nissenbaum2004} anticipates the objection that a framework tied to practice and convention loses its moral authority, because technology changes practices ``almost imperceptibly'' and conventional expectations shift with them, often without careful deliberation over whether people want or need these changes.
+She cites the US Supreme Court's conclusion that people have no reasonable expectation of privacy from air surveillance because flights have become a common part of life.
+Her answer is to distinguish actual practice from prescribed practice, since ``just because something is the case, does not mean it morally or politically ought to be the case''.
+Contextual integrity instead sets up a presumption in favour of a context's entrenched norms. Practices that breach them are initially resisted, and the established framework is protected unless powerful reasons support change.
+
+\citeauthor{khatun2026}~\cite{khatun2026} asked participants, after they had viewed a network-activity report depicting how one of their smart home devices shared data with its manufacturer and with advertising-related domains, whether these practices matched their expectations.
+About 60\% said they did, but some of these answers reflected normalisation or pragmatic acceptance, as in one participant's remark that ``all smart devices are using and abusing our data. We are almost never given a choice but to accept their terms of service''.
+The authors conclude that a judgement of consistency with expectations ``did not necessarily capture whether participants approved of, trusted, or felt comfortable with the depicted practices''.
+
+Flows of this routine kind appear in the measurement studies reviewed earlier.
+In the testbed of \citeauthor{hu2023}~\cite{hu2023}, around 97\% of IoT traffic was periodic background activity, and the authors conclude that periodic activities are more often associated with third parties.
+On the smart TVs studied by \citeauthor{mammadov2027}~\cite{mammadov2027}, traffic consistent with ACR remained on Samsung's Tizen in more than 60\% of the evaluated scenarios with ACR opted out, and on a Vizio TV a content-correlated endpoint kept receiving traffic in every opted-out scenario.
+In these cases, flows that were routine for the device continued despite the setting through which owners decline them.
+
+
+Most of this evidence comes from hypothetical or simulated flows.
+Acceptability was elicited through vignettes \cite{abdi2021,frik2025,zhang2026}, and \citeauthor{frik2025} and \citeauthor{zhang2026} both note that participants' self-reports may differ from what they would think or do in real life.
+The judgements modelled by \citeauthor{flemings2026}~\cite{flemings2026} also come from vignette surveys, and the experiment by \citeauthor{khatun2026}~\cite{khatun2026} used simulated reports.
+Their field study was the only one to show participants reports of their own devices' traffic, but it involved 35 self-selected participants, and because the contents of each report were not retained, their responses cannot be linked to particular flows.
+The vignette samples were also limited. The participants of \citeauthor{frik2025} were US residents recruited on Prolific, and those of \citeauthor{zhang2026} were recruited online in China, a population the authors note may skew towards tech-savvy and educated users.
+
+The studies also stop short of letting users act on their judgements.
+\citeauthor{abdi2021}~\cite{abdi2021} recommend (partly) automatic privacy configuration tools rather than manual access controls, arguing on the basis of earlier work that users are unlikely to configure such controls themselves.
+\citeauthor{frik2025}~\cite{frik2025} asked which privacy controls participants would want bystanders to have, with disclosure the most popular and means to opt out second, and \citeauthor{zhang2026}~\cite{zhang2026} propose visualisations and threshold-triggered alerts, but none of the three builds or evaluates these mechanisms.
+\citeauthor{khatun2026}~\cite{khatun2026} gave participants a control to mark communications they wished to block in the future, and leave actually blocking traffic to future work.
+\citeauthor{flemings2026}~\cite{flemings2026} do build a mechanism that decides on data-sharing requests from each person's earlier decisions, but they evaluate it offline on vignette data, for requests to a language-model agent rather than for the flows that devices send, and leave user studies to future work. Automated assistants of this kind are reviewed in Section~\ref{sec:rppas}.
+Whether users can act on their own judgements, and with what means, is the subject of Section~\ref{sec:privacyManagementAndLimits}.
+
+
+
+
+
+\section{User-centric privacy management and its limits}
+\label{sec:privacyManagementAndLimits}
+
+Control matters to users, but the mechanisms available to them fall short for three reasons: they depend on vendor cooperation or declarations, they push the decision onto the user flow by flow, and they are rarely validated in real homes. The argument is not that users fail to configure settings.
+
+\begin{table}[htbp]
     \centering
-    \missingfigure[figwidth=0.6\textwidth]{Uma figura de exemplo}
-    \caption{Um exemplo de uma figura provisória. O pacote \texttt{todonotes} fornece o comando \texttt{missingfigure} para este propósito.}
-    \label{fig:placeholder}
-\end{figure}
+    \caption{User expectations, privacy tools and usable privacy controls in smart homes.}
+    \label{tab:privacy-tools-and-user-expectations}
+    \small
+    \begin{tabularx}{\textwidth}{
+        >{\centering\arraybackslash}p{0.5cm}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}p{2.6cm}
+        >{\raggedright\arraybackslash}p{3.0cm}
+    }
+        \toprule
+        \textbf{\#} &
+        \textbf{Statement to make} &
+        \textbf{Role} &
+        \textbf{Cite} \\
+        \midrule
 
-\subsection{Criação de Tabelas}
-As tabelas são usadas para apresentar dados estruturados. O ambiente \texttt{table} é um flutuante, semelhante a \texttt{figure}. Dentro dele, o ambiente \texttt{tabular} é usado para construir a tabela. A Tabela~\ref{tab:example} é um exemplo simples.
+        1 &
+        In a controlled experiment with 68 university students in a simulated smart building, a user-centric data-control paradigm increased perceived control. Control increased perceived transparency and privacy awareness. Neither control nor transparency raised trust directly; trust rose only through awareness. The authors conclude that more control options or more information do not build trust unless users understand what the data practices imply, which supports explanation-centred interfaces. These are perceptions in a simulated building, not measured protection in homes. &
+        Control is a requirement &
+        Pinto et al. 2026 (FoT-PDS) [have] \\
 
-\begin{table}[H]
-    \centering
-    \caption{Uma tabela de exemplo mostrando diferentes tipos de dados.}
-    \label{tab:example}
-    \begin{tabular}{l c c}
-        \hline
-        \textbf{Parâmetro} & \textbf{Valor} & \textbf{Unidade} \\
-        \hline
-        Velocidade da Luz (c) & $2.998 \times 10^8$ & \si{\metre\per\second} \\
-        Constante Gravitacional (G) & $6.674 \times 10^{-11}$ & \si{\newton\metre\squared\per\kilogram\squared} \\
-        Tamanho de um ficheiro & 1 & \si{\mebi\byte} \\
-        \hline
-    \end{tabular}
+        2 &
+        Notice and choice depends on privacy policies, but smart-home policies are often unavailable, incomplete or do not cover the devices a vendor sells (596 vendors studied). &
+        Reason 1: cooperation and declarations &
+        Manandhar et al. 2022 [have] \\
+
+        3 &
+        Manufacturers often fail to provide transparency and configuration options, and few owners rely on manufacturer-supplied information (see 2.1, row 5 and 2.2, row 8). Users therefore cannot count on the vendor to tell them, or let them control, what a device shares. &
+        Reason 1 &
+        Haney et al. 2021 [have] \\
+
+        4 &
+        Consent fails in the smart home, and vendors have no incentive to cooperate, so an independent assistant is needed. Manufacturer-dependent solutions such as MUD need vendors' willingness to cooperate; checking a device's declared behaviour against what it actually does is an open problem, and a local hub is well placed to do it. &
+        Reason 1 &
+        Orlowski and Loh 2025; Zavalyshyn et al. 2022 (PoPETs) [have] \\
+
+        5 &
+        In one self-report survey, 36 of 329 device owners (10.9\%) had disabled features or turned devices off, which the authors read as possible resignation. Present it as that study's finding, not as proof that users generally do not act. &
+        Reason 2: decision left to the user &
+        Bombik et al. 2022 [have] \\
+
+        6 &
+        Users want simple, proactive tools. Of 11 storyboarded concepts, ``Privacy Diagnostics'' was the most favoured in 63\% of comparisons. It scores the home's configuration and gives step-by-step fixes. &
+        Reason 2 &
+        Jin et al. 2022a [have] \\
+
+        7 &
+        Flow visualisation helped but was limited: 18 adults wanted to know the type of data collected, its privacy implications, and how to control the flow, beyond volume and destination. The burden holds even for capable users: 12 privacy-motivated Home Assistant users described privacy work as effortful and often unrewarding, partly because encrypted flows hid what devices sent, and asked for privacy status to be made visible and actionable, for example through a periodic ``privacy checkup''. Cite the second study as indicative (CHI extended abstract, 12 interviews) and note that its authors are from the Open Home Foundation, which governs Home Assistant. &
+        Reason 2 &
+        Vanden Bos et al. 2024; Schulz and Schoutsen 2026 (CHI EA) [have] \\
+
+        8 &
+        In-the-wild privacy dashboards: SaferHome was used by 8 households (16 participants) over two weeks, and a tangible, static dashboard by 6 households over six weeks. Both inform about devices and sensors; neither assesses what devices send. &
+        Reason 2 &
+        Windl et al. 2022; Windl et al. 2023 [have] \\
+
+        9 &
+        Of 41 AI-driven PPAs, only 16 reported a user study; most were validated statistically on datasets. For smart-home privacy solutions specifically, a review of 63 papers on bystander privacy found few studies of real-world experiences with deployed features and called empirical evaluation with real-world users underexplored. The in-the-wild dashboards in row 8 are exceptions, and they do not assess what devices send. Scope note: the second review is about bystanders, so cite it for the evaluation gap only, not for this thesis's single-user setting. &
+        Reason 3: rarely evaluated with users &
+        Morel et al. 2025 (IEEE Access); Saqib et al. 2025 (ACM TOCHI) [have] \\
+
+        10 &
+        Requirements for usable controls: 7 design factors, including a central interface and data-level controls. Smart-home systems, industrial and academic, tend to assume tech-savvy users; interfaces are needed that configure them according to one's own privacy expectations regardless of technological literacy, translating users' mental models into system behaviour. &
+        Requirement &
+        Chhetri and Motti 2022; Zavalyshyn et al. 2022 [have] \\
+
+        11 &
+        Expert requirements for PPAs are agency, accuracy and accountability. They also describe a tension between keeping users in control and not overburdening them. &
+        Requirement &
+        Xu et al. 2025 [have] \\
+
+        \bottomrule
+    \end{tabularx}
 \end{table}
 
-\section{Listagens de Código}
-Este template usa o pacote \texttt{minted} para formatar código, que oferece um excelente realce de sintaxe. Pode incluir blocos de código num ambiente flutuante \texttt{listing}, como mostrado no Código~\ref{lst:c-example}.
 
-\begin{listing}[H]
-\begin{minted}[frame=lines,
-               framesep=2mm,
-               baselinestretch=1.2,
-               fontsize=\footnotesize,
-               linenos]{c}
-#include <stdio.h>
+Where this stops. 
 
-int main()
-{
-    // Imprime uma saudação na consola
-    printf("Olá, Mundo!\n");
-    return 0;
-}
-\end{minted}
-\caption{Um programa "Olá, Mundo!" escrito em C.}
-\label{lst:c-example}
-\end{listing}
+Control matters to users (row 1), but current controls either need data the vendor chooses to expose, or ask users to judge every flow themselves, and few have been evaluated with users.
 
-Para código em linha, pode usar \verb|\mintinline{language}{code}|, por exemplo: \\ \mintinline{python}{print("Olá de Python!")}.
-
-\section{Fórmulas Matemáticas}
-O pacote \texttt{amsmath} fornece ferramentas abrangentes para a formatação de matemática. Pode escrever matemática em linha como $E = mc^2$ envolvendo-a em cifrões. Para equações em destaque, use o ambiente \texttt{equation}, que também fornece numeração.
-
-\begin{equation}
-    \int_0^\infty e^{-x^2} dx = \frac{\sqrt{\pi}}{2}
-    \label{eq:gaussian}
-\end{equation}
-
-A Equação~\ref{eq:gaussian} é a famosa integral Gaussiana.
-
-\section{Acrónimos e Unidades}
-
-\subsection{Acrónimos}
-O pacote \texttt{acronym} ajuda a gerir acrónimos. A primeira vez que usa um acrónimo, como \ac{adsl}, ele será expandido por extenso. As utilizações subsequentes, como \ac{adsl}, mostrarão apenas a forma abreviada. Também pode forçar a forma longa com \verb|\acl{h2o}| (\acl{h2o}) ou a forma curta com \verb|\acs{h2o}| (\acs{h2o}). Os plurais são tratados com \verb|\acp{h2o}|, que produz \acp{h2o}.
+Bridge to 2.5. 
+Can an assistant carry part of that judgement on the user's behalf or help him make a informed decision?
 
 
-\subsection{Unidades SI}
-O pacote \texttt{siunitx} deve ser usado para todas as grandezas físicas para garantir uma formatação correta e consistente. Por exemplo, a aceleração da gravidade é aproximadamente \SI{9.8}{\metre\per\second\squared}. Os tamanhos de dados também podem ser representados, por exemplo, \SI{1024}{\kibi\byte} é igual a \SI{1}{\mebi\byte}.
+\section{Personalized Privacy Assistants}
+\label{sec:rppas}
+
+
+Opening claim.
+
+Opening claim. PPAs learn a user's preferences and notify, recommend or decide on their behalf, and the idea has moved from mobile into the IoT and the smart home. Most evidence about users concerns how much they want to delegate, not which data sharing they accept, so keep the two apart.
+Keep three concepts apart. They are measured differently, and the literature often blurs them:
+
+ \begin{table}[htbp]
+    \centering
+    \caption{Key privacy concepts, their meanings, and example measurement approaches.}
+    \label{tab:privacy-concepts}
+    \small
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}p{3.2cm}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+    }
+        \toprule
+        \textbf{Concept} &
+        \textbf{Meaning} &
+        \textbf{Measured by, for example} \\
+        \midrule
+
+        Privacy concern &
+        General concern about how personal information is handled &
+        Questionnaires such as IUIPC (Kqiku and Reinhardt 2026). In Khatun 2026, a single-item general measure was not a significant predictor in the field study, while concern about data collection predicted blocking in the experiment \\
+        \addlinespace
+
+        Privacy preference &
+        Which information sharing a person accepts in a particular situation &
+        Vignettes varying recipient, purpose and data type (Abdi 2021; Frik 2025); a user's own past decisions (Flemings 2026) \\
+        \addlinespace
+
+        PPA autonomy preference &
+        How much decision-making the person wants to delegate to an assistant &
+        Choice between notify, recommend and decide (Marky 2024) \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+The thesis models the second concept. Marky 2024 informs the third: how the assistant should act on its assessment, not what the user accepts. Do not cite it as a model of individual data-sharing preferences.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Personal Privacy Assistants: approaches, autonomy and architectural considerations.}
+    \label{tab:ppa-approaches-and-architectures}
+    \small
+    \begin{tabularx}{\textwidth}{
+        >{\centering\arraybackslash}p{0.5cm}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}p{2.8cm}
+        >{\raggedright\arraybackslash}p{2.8cm}
+    }
+        \toprule
+        \textbf{\#} &
+        \textbf{Statement to make} &
+        \textbf{Role} &
+        \textbf{Cite} \\
+        \midrule
+
+        1 &
+        Definition: PPAs give individuals tailored transparency disclosures and help them make decisions about their data, as an alternative to one-size-fits-all notices. &
+        Definition &
+        Xu et al. 2025 [have] \\
+        \addlinespace
+
+        2 &
+        The foundation for the state of PPA research: a systematic review of 41 AI-driven PPAs, classified by type of decision, type of AI, data source and system context, plus architecture and user control over decisions. It found 16 with a user study, 1 federated (Brandão et al. 2022) and 1 explicitly addressing explainability (Löbner et al. 2021). Note: the paper's discussion section gives ``15 out of 39''; use the results-section count of 16 of 41 consistently. &
+        Field overview &
+        Morel et al. 2025 [have] \\
+        \addlinespace
+
+        3 &
+        Participants were assigned to five privacy profiles (archetypes adapted from Dupree et al.) and rated three autonomy types (notify, recommend, decide) across 18 scenarios ($N = 1,126$). At 25 or 100 requests a day, most chose a PPA that decides (25 is a scenario condition, not a field count). Profiles mattered most in unfamiliar places with few decisions, where highly motivated profiles preferred notification. &
+        Autonomy preference, not data-sharing preference &
+        Marky et al. 2024 [have] \\
+        \addlinespace
+
+        4 &
+        Knowledgeable users distrust an assistant that itself collects their data. &
+        Requirement: trust in the assistant &
+        Marky et al. 2024 [have] \\
+        \addlinespace
+
+        5 &
+        Several designs converge on a hybrid: act alone when confident, involve the user when uncertain. &
+        Autonomy design &
+        Abul and Bilgen 2025; Ayci et al. 2023; Marky et al. 2024; Xu et al. 2025 [have] \\
+        \addlinespace
+
+        6 &
+        Smart-home PPAs and consent support. Chang and Barber 2023 depend on a device registry. Abul and Bilgen 2025 use household roles with permit, deny or ask. Pinto et al. 2025 use a Solid personal data store with a profiling-risk metric. Shanmugarasa et al. 2022 recommend data-sharing preferences inside personal data stores. &
+        Systems (decision methods in 3.6) &
+        Chang and Barber 2023; Abul and Bilgen 2025; Pinto et al. 2025; Shanmugarasa et al. 2022 [have] \\
+        \addlinespace
+
+        7 &
+        The assistant must not become a privacy risk itself. Decentralised and federated designs exist. &
+        Requirement: local or decentralised &
+        Pinto et al. 2025; Brandão et al. 2022 [have] \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+Where this stops. Few PPAs are evaluated with users, and most are not built for the smart home. Most of their user evidence concerns autonomy preference rather than data-sharing preference. Above all, they need something to decide on.
+Bridge to 2.6. How do PPAs decide, and what do they decide on?
+
+
+\section{How PPAs decide}
+\label{sec:inputForPPAs}
+
+PPAs and other preference-aware systems differ in three steps: how they acquire the user's preferences, how they represent them, and how they turn them into a decision. Compared on these steps, two things stand out. Preference-based decisions on actual data exist only where a system has specialised access (IoTWatcH, Lola, PFirewall; see 2.7.2). And personalised reasoning stays hard even when a system has the user's past decisions (ARIEL).
+
+Organise the section in three parts (preference acquisition, preference representation, decision-making), then close with what each system decides on. The table covers all four. Marky 2024 is not in it: it is not a decision model but a study of autonomy preference (see 2.5).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparison of privacy decision-making approaches.}
+    \label{tab:privacy-decision-approaches}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}p{2.3cm}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+    }
+        \toprule
+        \textbf{Work} &
+        \textbf{Acquisition: how preferences are obtained} &
+        \textbf{Representation} &
+        \textbf{Decision-making} &
+        \textbf{Decides on} \\
+        \midrule
+
+        Brandão et al. 2022 &
+        Users' past permission decisions &
+        User profiles learned with federated learning &
+        Predicts the decision from the profile &
+        Mobile permission requests \\
+        \addlinespace
+
+        Zhan et al. 2023 &
+        Dialogue with the user, including online feedback &
+        Cases of earlier information-flow judgements &
+        Case-based reasoning over user and scenario similarity &
+        Information-flow scenarios (1,739 participants) \\
+        \addlinespace
+
+        Flemings et al. 2026 (ARIEL) &
+        The user's prior data-sharing decisions &
+        Prior decisions as logical premises &
+        LLM plus rule-based entailment: does a prior decision entail the decision for the new request? If none does, the request is escalated to the user. &
+        Data-sharing requests (public datasets, including a smart-home assistant dataset) \\
+        \addlinespace
+
+        Wang et al. 2024 (PrivacyOracle) &
+        Preferences and regulations stated in natural language &
+        Natural language, structured as contextual-integrity flows &
+        LLM reasoning &
+        Sensor data in cooperative smart built environments (workshop prototype, evaluated on LLM accuracy rather than with end users) \\
+        \addlinespace
+
+        Löbner et al. 2021 &
+        Survey answers &
+        Machine-learning model with explanations &
+        Predicts default privacy settings &
+        Web-based services \\
+        \addlinespace
+
+        IoTWatcH (Babun et al. 2021) &
+        The user picks which of four privacy labels to be told about, and the authorised recipients &
+        Label toggles plus a recipient list &
+        Automatic classification of runtime data, matched against labels and recipients &
+        Actual app runtime data (needs source code; 2.7.2) \\
+        \addlinespace
+
+        Lola et al. 2023 &
+        The user writes traffic rules &
+        Rules on device identity, content type and destination &
+        Rule matching with deep packet inspection &
+        Actual packets, plaintext only (2.7.2) \\
+        \addlinespace
+
+        PFirewall (Chi et al. 2021) &
+        Policy templates: whitelist, blacklist, conditional &
+        Context-aware policy format over device attributes, time windows and modes &
+        Policy engine, plus data minimisation derived automatically from automation rules &
+        Device data on the device-to-platform path (2.7.2) \\
+        \addlinespace
+
+        Chang and Barber 2023 &
+        Device registry &
+        Identity-theft loss model &
+        Generic risk score &
+        Registry data \\
+        \addlinespace
+
+        Abul and Bilgen 2025 &
+        Household role &
+        Role profile over security score $\times$ data sensitivity &
+        Permit, deny or ask &
+        Policies, manuals, security scores \\
+        \addlinespace
+
+        Pinto et al. 2025 &
+        Data requests to the store &
+        Profiling-risk metric from clustering &
+        Low, medium or high risk shown at consent &
+        Requests to a personal data store \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Statements to make around the table:
+
+• Acquisition. Preferences are obtained as past decisions (Brandão, ARIEL), dialogue (Zhan), natural language (PrivacyOracle), survey answers (Löbner), label toggles (IoTWatcH), or rules and templates the user writes (Lola et al., PFirewall). Recipient, purpose and data type are the dimensions vignette studies vary (Abdi et al. 2021) [have]. None of the three systems that work on actual data acquires purpose.
+
+• Representation. Learned profiles and models, cases, logical premises, natural language, label toggles and policy languages. Only the policy languages and label toggles are applied to actual data, and they are narrow (2.7.2).
+
+• Decision-making. ARIEL shows that personalised reasoning is hard even with the user's history. LLMs prompted with general contextual-privacy norms fail to capture individual preferences, and feeding prior decisions in as examples gives unreliable and opaque reasoning. Combining the LLM with rule-based entailment reduced the F1 error for appropriate judgements by up to 40.6% (Flemings et al. 2026) [have]. Its scope is data-sharing requests, not observed network traffic. When no prior decision entails a new request, ARIEL escalates it to the user: it handles uncertainty about the user's preferences, but never uncertainty about what is being shared, because each request states its data and recipient. Benchmarks grounded in contextual integrity point the same way: GPT-4 and ChatGPT revealed private information in contexts where humans would not, 39% and 57% of the time (Mireshghallah et al. 2024), and evaluating agents' actions exposes leaks that question-style probes miss (Shao et al. 2024). Cite these two in one sentence as the general-norms baseline that ARIEL improves on; do not expand them.
+
+• Context is not new. PFirewall's policy format supports contextual conditions, for example "during the sleep mode, no data should be sent out from devices in bedrooms" (Chi et al. 2021) [have]. What is missing is context combined with recipient, purpose and data type, judged for a person, on traffic a closed device sends.
+
+• Generic risk. The three risk-based systems define risk in three different ways, and none of these is relative to the person (Chang and Barber 2023; Abul and Bilgen 2025; Pinto et al. 2025). Khatun et al. 2026 found that whether data practices matched users' own expectations shaped their satisfaction with those practices and, in the field study, their willingness to block. A generic score ignores those expectations.
+
+• What they decide on. The PPAs and preference models decide on requests, registries, policies or hypothetical scenarios, which assumes devices or vendors will declare, register or request. Orlowski and Loh 2025 argue vendors have no incentive to do so, and Manandhar et al. 2022 show declared practices are unreliable. The systems that decide on actual data get it through specialised access (2.7.2).
+
+• Out of scope here. Profiles that adapt over time already exist (mostly mobile). Mention them in one sentence and defer them to future work.
+
+Where this stops. PPAs and preference models judge against the person, but on declared, requested or hypothetical flows. The systems that apply preferences to actual data need specialised access, and the preferences they express are narrow.
+
+Bridge to 2.7. Other tools do look at what devices actually share. Whose judgement do they apply, and what do they tell the user?
+
+\section{What existing tools tell the user about real data sharing}
+\label{sec:DataTypeSharingTools}
+
+
+Opening claim. Several tools look at what devices actually share. From the user's side, they fall short in one of three ways: they judge with a reference that is the same for everyone, they leave the whole judgement to the user, or they show the user information (traffic, trackers, lessons) without saying whether a flow is acceptable to that person. The first two concern who decides; the third concerns what reaches the user, and a tool can fail on either or both. Watching traffic is not the problem; it is only where the evidence comes from.
+Write this section around three questions the user would ask. Keep technical detail (how each tool gets its data) to a single column: the reader should come away with what each tool does for the person, not how it parses packets.
+
+\subsection{Whose judgement? References that are the same for everyone}
+
+
+\begin{table}[htbp]
+    \centering
+    \caption{Reference standards used to judge acceptability of smart-home data flows.}
+    \label{tab:reference-standards}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}p{2.5cm}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}p{3.0cm}
+        >{\raggedright\arraybackslash}p{2.8cm}
+    }
+        \toprule
+        \textbf{Reference} &
+        \textbf{What it means for the user} &
+        \textbf{Example works} &
+        \textbf{Cite} \\
+        \midrule
+
+        Normality (intrusion and anomaly detection) &
+        A device that has always sent viewing data to an advertiser looks normal, so it is never flagged. This is the ``normal is not acceptable'' point in its sharpest form; one paragraph is enough. Commercial home safeguards detected none of the PII exposures tested, and IDS explanations target administrators. &
+        BehavIoT; a federated, explainable smart-home IDS; eight commercial safeguards &
+        Hu et al. 2023; Abdelhady et al. 2026; Mandalari et al. 2023 [have] \\
+        \addlinespace
+
+        Functional necessity &
+        A destination is acceptable if the device needs it to work; what the user thinks of it does not count. &
+        Non-essential traffic blocking; ML-IoTrim &
+        Mandalari et al. 2021; Palmese et al. 2025 [have] \\
+        \addlinespace
+
+        Declaration &
+        A flow is acceptable if the developer declared it, so a declared flow to an advertiser passes. &
+        Peekaboo &
+        Jin et al. 2022b [have] \\
+        \addlinespace
+
+        Tracker lists &
+        One label for everyone: tracker or not. In VBIT, 15 of 18 interviewees wanted to know how trackers collect, share and process their data, which a list cannot tell them. &
+        VBIT &
+        Al Aaraj et al. 2027 (ACM TIoT) [have] \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+One supporting sentence: explanations of security models are rarely tested with people at all (user studies in only 14\% of the cases reviewed; Nadeem et al. 2023).
+
+
+\subsection{Can users apply their own preferences? Burden and narrowness}
+
+
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparison of smart-home privacy control systems.}
+    \label{tab:smart-home-privacy-systems}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}p{1.9cm}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}p{2.6cm}
+    }
+        \toprule
+        \textbf{System} &
+        \textbf{What the user has to do} &
+        \textbf{What the preferences can express} &
+        \textbf{Limit that follows from how it sees the data} &
+        \textbf{Cite} \\
+        \midrule
+
+        Aretha &
+        Block destinations one at a time &
+        Device and company &
+        Users created very few rules: too many destinations, mostly unfamiliar companies, too much work to judge each one (three households, six weeks) &
+        Seymour et al. 2020 [have]: kept despite its age, a closest competitor \\
+        \addlinespace
+
+        HomeSnitch &
+        Set policies on individual device behaviours &
+        Device behaviour (for example heartbeat, firmware check, motion detection) &
+        Identifies behaviours from encrypted traffic (over 99\% detected), but which behaviours are acceptable is left entirely to the user &
+        O'Connor et al. 2019 [have]: kept despite its age, closest prior work \\
+        \addlinespace
+
+        Lola et al. (2023) &
+        Write traffic rules &
+        Device identity, content type, destination &
+        Reads plaintext only and was evaluated on simulated traffic; the authors say users lack the knowledge to write the rules and need an easier way to express preferences &
+        Lola et al. 2023 [have] \\
+        \addlinespace
+
+        PFirewall &
+        Fill in policy templates (whitelist, blacklist, context-aware conditions) &
+        Device attributes, time windows, modes &
+        Covers only data on its way to the IoT platform &
+        Chi et al. 2021 [have] \\
+        \addlinespace
+
+        IoTWatcH &
+        Choose which of four privacy labels to be told about, and which recipients are authorised &
+        Data type (four labels), recipient &
+        Needs the app's source code &
+        Babun et al. 2021 [have] \\
+        \addlinespace
+
+        PrivacyGuard &
+        Choose how strongly to hide the home's traffic patterns &
+        Protection level only &
+        Protects against outside observers; does not judge the device's own sharing &
+        Yu et al. 2024 [have] \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Your argument (write after the table). Where users can apply their own preferences, they either carry the whole burden (Aretha, HomeSnitch, Lola et al.) or can express very little. None of these systems represents purpose, and none judges a flow on recipient, purpose and data type together. None judges, for the person, the smart TV's connection to an advertiser.
+
+\subsection{What do they tell the user? }
+
+Do not claim that no system explains privacy risks to users. Several do. Compare them on four questions: what they communicate, which evidence they use, whether they state uncertainty, and whether they explain a judgement made for this particular person.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparison of smart-home privacy communication and explanation tools.}
+    \label{tab:privacy-communication-tools}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}p{1.7cm}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}p{2.1cm}
+        >{\raggedright\arraybackslash}p{1.3cm}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}p{2.3cm}
+    }
+        \toprule
+        \textbf{Tool} &
+        \textbf{What it communicates} &
+        \textbf{Evidence used} &
+        \textbf{States uncertainty} &
+        \textbf{Explains a personalised judgement} &
+        \textbf{Cite} \\
+        \midrule
+
+        IoT Inspector &
+        Each device's traffic and the destinations it contacts, on the user's own network &
+        Real traffic &
+        No &
+        No &
+        Huang et al. 2020 [get]: kept despite its age; its data underlies Jakaria 2024 and Khatun 2026 \\
+        \addlinespace
+
+        Aretha &
+        A tutor with a curriculum of privacy mini-lessons; traffic broken down by device and company &
+        Real traffic destinations &
+        No &
+        No: the user judges each destination &
+        Seymour et al. 2020 [have] \\
+        \addlinespace
+
+        HomeSnitch &
+        Which behaviour a device is performing (heartbeat, firmware check, motion detection) &
+        Features of encrypted traffic &
+        No &
+        No &
+        O'Connor et al. 2019 [have] \\
+        \addlinespace
+
+        VBIT &
+        Which domains are trackers, in a web dashboard and mixed-reality overlays &
+        Filter lists applied to real traffic &
+        No &
+        No: the same tracker label for everyone &
+        Al Aaraj et al. 2027 [have] \\
+        \addlinespace
+
+        Privacy Plumber &
+        Traffic volume and trackers shown over each device in augmented reality (pilot study, 6 participants) &
+        Real traffic &
+        No &
+        No &
+        Cruz et al. 2023 (USEC) [have] \\
+        \addlinespace
+
+        PFirewall &
+        What data each device type generates and its privacy implications &
+        Static description per device type &
+        No &
+        No: it informs policy writing, not a judgement of a flow &
+        Chi et al. 2021 [have] \\
+        \addlinespace
+
+        IoTWatcH &
+        A notification naming the privacy label and recipient of a leak &
+        Instrumented runtime app data &
+        No &
+        Partly: filtered by the labels the user chose &
+        Babun et al. 2021 [have] \\
+        \addlinespace
+
+        Lola et al. (2023) &
+        Alerts when traffic violates the manifest or a user rule &
+        Plaintext packets &
+        No &
+        Partly: against the user's own rules &
+        Lola et al. 2023 [have] \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+What is missing is not explanation as such. It is an explanation of a personalised judgement: why this flow conflicts with this person's preferences, on what evidence, and with what uncertainty.
+
+Where this stops. Users are either judged for, by a reference that is the same for everyone, or left to judge every flow themselves. What they are told is never a judgement made for them, with its evidence and its limits.
+
+Bridge to 2.8. Put the two lines of work side by side.
+
+
+\section{Synthesis and research gap}
+\label{sec:CrossRefAndResearchGap}
+
+Opening claim. Two lines of work each hold half of what the user needs. Tools that look at what devices really share either judge it with a reference that is the same for everyone or leave the judgement to the user. Assistants that judge for the person never see what devices really share. Put them in one table, then state the gap.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Summary of related bodies of work and the research gap.}
+    \label{tab:research-gap}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}p{2.3cm}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+    }
+        \toprule
+        \textbf{Body of work} &
+        \textbf{Sees what devices really share, without relying on manufacturers} &
+        \textbf{Kind of judgement} &
+        \textbf{States what it could not see} &
+        \textbf{What its explanation communicates} \\
+        \midrule
+
+        IDS and anomaly detection (2.7.1) &
+        Yes &
+        Non-personalised: normality &
+        No &
+        Administrators only \\
+        \addlinespace
+
+        Necessity, declaration, tracker lists (2.7.1) &
+        Yes, or hub-mediated &
+        Non-personalised &
+        No &
+        Partly (visualisation) \\
+        \addlinespace
+
+        IoT Inspector, Aretha, HomeSnitch &
+        Yes &
+        None (IoT Inspector), or manual by the user, per destination (Aretha) or per behaviour (HomeSnitch) &
+        No &
+        Traffic views, a privacy tutor, behaviour labels \\
+        \addlinespace
+
+        PrivacyGuard &
+        Yes (traffic metadata) &
+        None on acceptability: obfuscation against outside observers, user-tunable strength &
+        No &
+        No \\
+        \addlinespace
+
+        Lola et al. (2023) &
+        No: plaintext only; evaluated on simulated traffic &
+        Manifest plus explicit user rules &
+        No &
+        Alerts \\
+        \addlinespace
+
+        PFirewall &
+        No: device-to-platform path via hub or vendor APIs &
+        Automatic minimisation plus user policy templates (context-aware) &
+        No &
+        Partly: information tab, not evaluated \\
+        \addlinespace
+
+        IoTWatcH &
+        No: app runtime data via source code &
+        Partly preference-based: automatic classification against user-chosen labels and recipients &
+        No &
+        Labels \\
+        \addlinespace
+
+        FoT-PDS (Pinto 2026) &
+        No: only data routed into the user's personal data store &
+        Manual policy: explicit consent on which data, with whom, for what purpose and for how long &
+        No &
+        Partly: consent management page \\
+        \addlinespace
+
+        PPAs and preference models (2.5--2.6) &
+        No: declared, requested or hypothetical flows &
+        Preference-based, or non-personalised risk &
+        Not applicable: each request states what is shared; ARIEL escalates when the user's preference is uncertain &
+        Rarely \\
+        \midrule
+
+        \textbf{Gap} &
+        \textbf{Yes} &
+        \textbf{Preference-based, in context} &
+        \textbf{Yes} &
+        \textbf{A personalised judgement, its evidence and its uncertainty} \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+Gap statement (end the chapter with this). No reviewed work assesses whether what a closed smart-home device actually sends is acceptable to the individual user:
+
+1.  Whose judgement: that person's interpretation of the contextual norms, expressed as preferences on recipient, purpose and data type, in context.
+
+2.  About what: what a closed device really shares, observed in the home without relying on the manufacturer to declare it.
+
+3.  How honest: stating what it could and could not find out.
+
+4.  For whom: explained to the person, with its evidence and its uncertainty, so a non-expert can decide.
+
+The gap is about the person's judgement. Observing what devices share is how the evidence is gathered, not the contribution.
+
+Sharpest version, for supervisors and examiners. Personalised privacy assistants (ARIEL, PrivacyOracle and the PPAs in 2.5–2.6) assume full visibility: each request or declaration states the recipient, purpose and data. Smart-home tools that observe closed devices see only partial evidence: the recipient often, the purpose sometimes, the data type rarely. No reviewed work bridges the two, judging what closed devices actually share against an individual's contextual preferences while treating incomplete evidence as a first-class source of uncertainty, and explaining both the judgement and its limits to a non-expert.
+
+The question an examiner will ask, and the answer. "If encrypted traffic rarely reveals data type and only sometimes purpose, how can the assistant evaluate a preference that depends on recipient, purpose, data type and context?" Answer: that is the research problem, not a weakness. RQ2 is decision-making under partial evidence, and dimension 3 exists because full evaluation is usually impossible. Do not imply that the assistant reliably infers data type.
+
+Short version for the introduction. Today, what devices send is judged against what is normal, necessary or declared, or against narrow settings users configure themselves. No one judges it against what the person finds acceptable in that context, using only what can be observed, and says how sure that judgement is.
+
+Evidence that the gap matters. Recap three findings: users do not keep up with flow-by-flow decisions, and even capable users find privacy work effortful when flows are encrypted (Seymour et al. 2020; Marky et al. 2024; Schulz and Schoutsen 2026); the closest system names this gap as future work (Lola et al. 2023); and expectation mismatch drives user reactions (Khatun et al. 2026).
+
+Claims not to make in this section:
+
+• first to combine user preferences with observed behaviour (IoTWatcH);
+
+• first to check traffic against user rules or user-set policies (Lola et al., PFirewall, Aretha, HomeSnitch); first to infer device behaviour from encrypted traffic (HomeSnitch, BehavIoT, WiFinger); that existing assistants ignore uncertainty (ARIEL escalates when preferences are uncertain);
+
+• first user-tunable privacy defence on smart-home traffic (PrivacyGuard);
+
+• first empirical evaluation of a user-centric IoT data-control paradigm (Pinto 2026);
+
+• first context-aware control (PFirewall's mode policies);
+
+• first to explain privacy risks to users (Aretha, VBIT, Privacy Plumber, PFirewall's information tab);
+
+• first federated or explainable smart-home system (Abdelhady 2026);
+
+• that privacy is purely individual (Abdi 2021; Frik 2025), or purely contextual (Flemings 2026; Kqiku and Reinhardt 2026);
+
+• that owners and bystanders judge flows differently (Frik 2025 found no significant difference by role);
+
+• that a third-party or advertising-related flow proves a violation or shows which data was sent;
+
+• that users generally do not act on privacy concerns (Bombik 2022 is one self-report study);
+
+• that GWI adoption figures describe households (they describe internet users aged 16+);
+
+• that the assistant can detect exactly what data was leaked.
+
+How the chapter supports each gap dimension. Use this to check the draft: each dimension must be motivated by evidence, not only shown by a column of "No".
+ 
+\begin{table}[htbp]
+    \centering
+    \caption{Dimensions of the research gap and supporting evidence from the chapter.}
+    \label{tab:gap-dimensions}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}p{4.2cm}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}p{3.0cm}
+    }
+        \toprule
+        \textbf{Dimension} &
+        \textbf{Where the chapter supports it} &
+        \textbf{Strength} \\
+        \midrule
+
+        1. Whose judgement: the person's reading of the context &
+        2.3 (rows 2--6 and 9, and the ``normal is not acceptable'' argument); 2.6 (ARIEL, generic risk); 2.7.1 (references that are the same for everyone) &
+        Strong \\
+        \addlinespace
+
+        2. About what: what devices really share, without relying on manufacturers &
+        2.2 (declarations are unreliable); 2.4 (reason 1, including Zavalyshyn 2022: verifying declared against actual behaviour is open); 2.6 (what they decide on); 2.7.2 (limits that follow from how each tool sees the data) &
+        Strong \\
+        \addlinespace
+
+        3. How honest: what could not be found out &
+        The three links below &
+        Moderate to strong: seeded in 2.2 and 2.3, argued here \\
+        \addlinespace
+
+        4. For whom: an explanation of a personalised judgement &
+        2.4 (Vanden Bos 2024; Pinto 2026; Schulz and Schoutsen 2026: even capable users ask for visible, actionable privacy status); 2.7.1 (VBIT: 15 of 18 wanted to know how trackers collect, share and process data; Nadeem 2023); 2.7.3 &
+        Strong \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+Feasibility, in two sentences. What closed devices share can be found out without manufacturers: recent work recognises device events and user-initiated behaviour from encrypted traffic (Hu et al. 2023; Li et al. 2026). These works are written as threats or as observation layers; here they only show that an assistant can know what a device is doing, which is why the details belong in the design chapter, not in the review.
+
+Material for the design chapter (keep it out of the related-work argument):
+
+\begin{table}[htbp]
+    \centering
+    \caption{What can be inferred from encrypted smart-home network traffic.}
+    \label{tab:encrypted-traffic-inference}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}p{3.0cm}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}p{3.6cm}
+    }
+        \toprule
+        \textbf{Dimension} &
+        \textbf{What can be found out from encrypted traffic} &
+        \textbf{Cite} \\
+        \midrule
+
+        Recipient &
+        Often: contacted endpoints can be mapped to organisations and their business type (first, support or third party) &
+        Jakaria et al. 2024; Mandalari et al. 2021 [have] \\
+        \addlinespace
+
+        Device events and activities &
+        Often, and fine-grained: device and user-initiated behaviour can be modelled from encrypted traffic without access to the device or platform; WiFinger identifies IoT events from noisy encrypted Wi-Fi traffic with an average recall of 89\% (against 49\% and 46\% for earlier approaches) &
+        Hu et al. 2023 [have]; Li et al. 2026 (WiFinger, NDSS 2026) [get] \\
+        \addlinespace
+
+        Context (occupancy, activity) &
+        Often, from metadata: traffic rates reveal occupancy and in-home activities. Useful for judging in context, but itself sensitive, so it should stay local &
+        Yu et al. 2024 [have] \\
+        \addlinespace
+
+        Purpose &
+        Sometimes: from the recipient's identity and from timing and behaviour patterns &
+        Hu et al. 2023; Jakaria et al. 2024 [have] \\
+        \addlinespace
+
+        Data type &
+        Rarely: content-level checks need plaintext &
+        Lola et al. 2023; Jakaria et al. 2024 [have] \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+Why uncertainty matters (write these links explicitly here).
+
+1.  It follows from what is observable. What a closed device sends is usually visible only as encrypted traffic, where the data type rarely shows (feasibility table above), but people's judgements depend on data type: in Frik 2025, interaction logs were more acceptable to share than audio or video. So any judgement made from traffic alone is uncertain, and an honest assistant has to say so.
+
+2.  It decides when the user is involved. Several PPA designs act alone when confident and ask the user when uncertain (2.5, row 5). Ayci et al. 2023 build their assistant explicitly around its own uncertainty, and Xu 2025's accuracy and accountability requirements point the same way.
+
+3.  How users respond to stated uncertainty. In a pre-registered experiment with 404 participants, first-person uncertainty expressions ("I'm not sure, but…") lowered confidence in the system and reduced, but did not eliminate, overreliance on incorrect answers. The exact wording mattered (Kim et al. 2024). Prabhudesai et al. 2023 study how lay decision-makers perceive and interpret AI uncertainty. Neither is about privacy: cite them as general human-AI evidence.
+
+Two kinds of uncertainty: keep them apart. Preference uncertainty means the system is unsure what the user would decide: ARIEL escalates when nothing entails a request, and Ayci et al. 2023 delegate to the user when uncertain. Observational uncertainty means the system is unsure what was actually shared, because encrypted traffic hides the data type. Existing assistants face only the first, because their requests state what is shared. Dimension 3 is about the second, and it feeds the first: the less is known about a flow, the more the user should be involved.
+
+Design requirement, not a gap dimension: keep processing local. Four strands point to local processing:
+
+• the assistant must not become a privacy risk itself (2.5, row 7);
+
+• knowledgeable users distrust an assistant that collects their data (Marky 2024);
+
+• commercial safeguards' own services shared PII with third parties (Mandalari 2023);
+
+• context inferred from traffic is itself sensitive (feasibility table above).
+
+Decentralised and federated designs already exist (Pinto 2025, Brandão 2022, Abdelhady 2026), and Morel 2025's count of 1 federated PPA out of 41 is too thin to claim a gap. State local processing as a requirement the design must meet.
+
+From gap to research questions and contributions (draft for the introduction).
+
+Recommended: three questions, which keeps the thesis centred on the person rather than on traffic analysis.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Research questions, grounding in prior work, and intended contributions.}
+    \label{tab:research-questions}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}p{2.0cm}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}p{3.0cm}
+    }
+        \toprule
+        \textbf{RQ} &
+        \textbf{Question} &
+        \textbf{Grounded in} &
+        \textbf{Contribution} \\
+        \midrule
+
+        RQ1, whose judgement &
+        How can a lightweight elicitation approach, adapted from existing ones (for example scenario-based onboarding or structured privacy profiles), capture what a person finds acceptable on the dimensions that can be observed or partly inferred, without writing rules or judging every flow? &
+        Aretha and HomeSnitch (judgement left to the user); Lola et al. (users lack the knowledge to write rules); Xu 2025 (control versus burden); Flemings 2026 (general norms miss individuals); Zavalyshyn 2022 (systems assume tech-savvy users) &
+        C1, enabling: an adapted elicitation method and preference representation \\
+        \addlinespace
+
+        RQ2, judging honestly &
+        How can what devices really share be judged against those preferences from partial evidence (recipient usually known, context inferred, purpose probable, data type usually unknown), while stating what could not be found out? &
+        2.7.1 and 2.7.2 (judged for everyone, or left to the user); ARIEL (personalised reasoning is hard, and it assumes full visibility); generic risk scores; the feasibility table &
+        C2, the core: a judgement method that works on partial evidence and reports its evidence and its uncertainty \\
+        \addlinespace
+
+        RQ3, explaining &
+        How should that judgement, its evidence and its uncertainty be explained so a non-expert can decide, and does it help? Evaluate in a controlled user study comparing explanations with and without stated evidence and uncertainty (comprehension, calibrated trust, decision confidence). &
+        2.7.3; Vanden Bos 2024; VBIT; Pinto 2026 (understanding, not control, builds trust); Kim 2024 &
+        C3: an explanation design, evaluated with non-experts \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Traffic inference stays out of the research questions. It is a component of the method behind RQ2, described in the design chapter.
+
+Evaluation setting (decided 23 Nov): a lab testbed with real smart-home devices plus a controlled user study of the explanations. Justify it with Morel 2025's finding that only 16 of 41 AI-driven PPAs reported a user study, and Saqib et al. 2025's call for more empirical evaluation of smart-home privacy solutions with real users (2.4, row 9). Do not cite Saqib's count of 3 field studies: this thesis does not run a field study either. Name a field deployment as future work.
+
+What literature cannot supply: the methodology and the thesis outline. The SoK figures support whichever evaluation you choose.

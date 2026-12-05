@@ -1,0 +1,31 @@
+Concorda que a contribuição passa a ser avaliar os fluxos de informação em função da pessoa, sob incerteza observacional, e que o FL e a deteção de anomalias são, no máximo, componentes (ou saem da tese)?
+
+Os PPAs atuais lidam com a dúvida sobre o que o utilizador quer, e resolvem-na perguntando-lhe. No smart home há uma segunda dúvida: o que é que o dispositivo realmente enviou. Essa não se resolve perguntando ao utilizador, porque ele também não sabe. O meu sistema tem de avaliar com evidência parcial e separar o que observou do que inferiu. Quando a parte que não consegue ver é precisamente a que decide se o fluxo é aceitável, explica a dúvida e deixa o utilizador decidir como agir perante esse risco. Ninguém trata esta segunda incerteza, e é por isso que ela é o centro da tese.
+
+2. Research questions
+
+RQ1 – De quem é o juízo: Como pode uma pessoa transmitir ao assistente o que considera aceitável, nas dimensões que podem ser observadas ou parcialmente inferidas (destinatário, finalidade, tipo de dados, contexto), sem escrever regras, sem avaliar cada fluxo e sem responder a questionários longos?
+
+RQ2 – Avaliar com honestidade: Como podem os fluxos realmente enviados por dispositivos fechados ser avaliados face a essas preferências a partir de evidência parcial, distinguindo o que foi observado, o que foi inferido e o que é desconhecido, e decidindo quando envolver o utilizador?
+
+RQ3 – Explicar: Como devem essa avaliação, a sua evidência e a sua incerteza ser explicadas para que um não especialista possa decidir, e isso ajuda-o de facto?
+
+Perguntas ao professor:
+
+As três RQs cobrem a lacuna? A RQ1 corresponde a "de quem é o juízo", a RQ2 a "sobre o quê" e "com que honestidade", e a RQ3 a "para quem".
+A RQ1 deve captar também a atitude do utilizador perante a incerteza (por exemplo, "na dúvida, bloqueia" ou "na dúvida, avisa-me")? É isso que liga a RQ1 à RQ2 e evita perguntar fluxo a fluxo.
+Cada RQ precisa da sua própria avaliação, ou o estudo com utilizadores da RQ3 pode servir também para avaliar a RQ1?
+
+3. Viabilidade da lacuna
+De onde vem o ground truth? Para verificar se uma avaliação feita com evidência parcial estava certa, são precisos fluxos cujo destinatário, finalidade e tipo de dados reais se conhecem. Será por interceção TLS nos dispositivos do testbed, por aplicações instrumentadas ou pela documentação dos fabricantes?
+
+Até que ponto a identificação do destinatário se vai manter fiável? O DoH, o Encrypted Client Hello e o CDN fronting reduzem a visibilidade do SNI e do DNS. É seguro assumir que "o destinatário é normalmente conhecido"?
+
+
+4. Literatura
+Várias afirmações centrais assentam em preprints (Khatun 2026, o SoK de Zhang 2025, Cruz 2023, Liu 2026). Aceita citá-los como indicativos, ou o argumento deve evitar depender deles?
+Mantenho artigos mais antigos de propósito (Aretha 2020, HomeSnitch 2019, IoT Inspector 2020, Nissenbaum 2004, e agora Liu et al. 2016 como origem dos PPAs), embora o resto da revisão seja de 2021 em diante. Esta justificação convence-o?
+
+
+
+"Já há ferramentas que aplicam as preferências do utilizador a fluxos reais, mas ou precisam de acesso privilegiado ao dispositivo (código-fonte, texto simples, APIs do fabricante) ou deixam o juízo inteiro ao utilizador(flow a flow). A minha tese faz esse juízo pelo utilizador em dispositivos fechados, onde a evidência é parcial, e trata essa incerteza explicitamente."

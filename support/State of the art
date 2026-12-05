@@ -1,0 +1,9 @@
+## Objective 2 ##
+
+Papers/FederatedLearning/Federated_Learning_for_Internet_of_Things_A_Comprehensive_Survey.pdf
+
+
+- Why HFL on edge gateways (Home Assistant/RPi) is the right choice for your architecture?
+- General FL-IoT system model (client → local training → aggregation → global model) as your baseline pipeline description
+- Their discussion of FL for privacy/security in IoT networks (Section III.F) — background justification for "FL reduces data exposure," which underpins your design rationale, not your user study.
+

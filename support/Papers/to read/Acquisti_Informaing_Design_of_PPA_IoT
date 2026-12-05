@@ -1,0 +1,23 @@
+## PPA design ##
+
+Have multiple privacy recomendation sources
+
+- Manufacturer
+- Experts
+- Community
+
+until approval, the PPA has taken this decision based on previouse privacy preferences
+
+ # Avoid unecessary notifications #
+
+ - incorporating a “trusted location” --> Incorportate like deeply trusted home devices?
+ - specify data collection situations where users are always opposed to or always in favor of sharing
+
+
+- recommendations should offer users tangible explanations of risks and benefits --> XAI ?
+- a tool that not only provides information about data collection, but that also collects and enforces users’ preferences related to data collection --> this basic level of control can help counteract feelings of powerlessness
+
+ Option: remember this decision
+
+ For decisions made without direct user input, it is vital to provide an auditing mechanism where users are able to verify
+and adjust decisions made on their behalf

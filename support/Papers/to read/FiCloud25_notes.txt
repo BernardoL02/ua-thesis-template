@@ -1,0 +1,87 @@
+Privacy preference management system
+
+How understanding the user privacy preferences impact their behavior?
+
+Privacy Enhancing Technologies(PETs)
+Privacy by Design (PbD)
+
+PETs are limited, so the concept of DevPrivOps emerges as alternative. This DevPrivOps proposes a software development lifecycle focused on regulatory compliance and privacy risk mitigation.
+
+Which is achied through controlled data access and transparent uer interfaces for privacy management.
+
+Privacy policies usually are opaque and extensive, which fail to provide actionable information.
+
+PPAs emegere as a solution to this problems but with a little constraint attached to it which is ensuring transparent alignment between automated assistance and user driven privacy control.
+
+
+
+Based on user history privacy actions, the authors present a solution that will dynamically adjusts privacy settings.
+
+
+The focus is not detecting the anomalie(deviation from the baseline network communication, but with the privacy profile settings set by the user), this tv is sending audio packets, but the user privacy profile states that he does not want that happening.
+
+
+Based on a history of privacy actions, what is more likely to be the action taken by this user and what can we propose(always based on the privacy actions history)
+
+
+Potential correlation between stated preferences and observed behavior.
+
+
+Users normaly adopt a system because they trust it and not because of perceived privacy risk
+
+
+It is usual that users trade privacy for convenience (depends on multiple factors like age, conditions, etc)
+
+Privacy can fail on
+
+Perception of Data collection
+Unavoidable data collection
+sharing metadata
+
+COmputer literacy of individuals is insufficient, which lead to uncompreension of authorizing requests and installing applications with unnecessary data access permitions.
+
+When users are ware they are being oberved, eitheir they accept the risk to use the system or have no choice but to accept the observation.
+
+
+Automated approaches are necessary for effective privacy protection due to the complexity of application and security configurations
+
+
+
+Build privacy profiles based on user's choices. The approach does not remove the user entirely from privacy decisions just tryinbg to understand what choice would the user choose.
+
+Advantages:
+
+1) Even if users do not want to express their preferences, privacy profile can still add some level of privacy.
+2) We can consider both privacy indicators from regulations or standards, but also open the possibility to personalize services
+
+
+The authors state that the profile can be created by the user choices, interactions, preferences and decisions.
+
+THE GOAL is to simplify the process of users explaining their consent while ensuring that even when they do not take the time to fill out this information a certain level of privacy is always ensured.
+
+
+# Using AI for the preference modeling #
+
+With sufficient curated data, one can model the privacy preference manager as a recommendation system
+
+
+
+Most of the users are worried about their privacy disclosing few information online, but on the other hand those do not consider anonymity as they state is not feasible.
+
+
+
+Their ML result show the capabilities of this models in predicting the expected actions of users given a small set of features related to their behavior
+
+
+Users need a simple way to express their privacy preferences and retain control over the final decision.
+
+
+Contribute to the field of PPAs by proposing a method
+to learn and represent user privacy preferences in order to
+optimize PPAs usage. Since we aim to simplify the process of
+users expressing their preferences to ensure they do not avoid
+responding due to time constraints, lack of knowledge, or other
+reasons, and to ensure informed decisions, as future work, we
+will focus on understanding how PPAs can be improved and
+enhanced with simple ways to decide on privacy preferences
+without compromising user control and transparency

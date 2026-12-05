@@ -1,26 +1,51 @@
-\chapter{Introdução}
+\chapter{Introduction}
 \label{chap:introduction}
 
-\begin{introduction}
-Este capítulo foi criado por um modelo de Inteligência Artificial para demonstrar as várias funcionalidades disponíveis neste template de \LaTeX{}.
-\end{introduction}
 
-\section{Introdução}
-Este trabalho apresenta um estudo detalhado sobre [tema do trabalho], abordando os principais desafios e propondo soluções inovadoras. Através de uma análise rigorosa e da implementação de [métodos/tecnologias], conseguimos alcançar resultados significativos que contribuem para o avanço do conhecimento na área de [área de estudo].
+Connected devices are now an established part of domestic life, offering automation, convenience, and new forms of entertainment. In the second quarter of 2025, 17.8\% of internet users aged 16 and over worldwide owned some form of smart-home device, a share that has remained between 16\% and 18\% since 2023~\cite[p.~237]{kemp2025}. Smart televisions are far more widespread: 49.3\% of internet users own one, and among the device types surveyed, only mobile phones and laptop or desktop computers are more widely owned~\cite[p.~34]{kemp2025}. Rather than being an exotic edge case, the smart TV is a representative example of how connected technology now operates inside the home.
 
-\section{Objetivos}
-Os principais objetivos deste trabalho incluem a investigação de [tema específico], o desenvolvimento de [ferramentas/métodos] e a validação das soluções propostas através de [experimentos/estudos de caso]. Espera-se que os resultados obtidos possam ser aplicados em contextos práticos, beneficiando tanto a comunidade académica como a indústria.
+This presence inside the home raises the question of how much control people retain over the information these devices share. Modern regulatory frameworks, such as the European Union's General Data Protection Regulation (GDPR)~\cite{gdpr2016}, respond to this concern by promoting transparency, accountability, and lawful bases for data processing, including informed consent where applicable. In practice, however, transparency still relies heavily on privacy policies and static notices, which are too long and dense to be read in full~\cite{mcdonald2008} and which, for smart-home devices, frequently suffer from gaps in availability, content, and device coverage~\cite{manandhar2022}. Inside the home, the gap between formal rights and practical user control is therefore especially acute.
 
-\section{Contribuições}
-Este trabalho contribui para a área de [área de estudo] ao propor [novas metodologias/tecnologias], apresentar uma análise comparativa de [ferramentas/métodos existentes] e fornecer insights valiosos sobre [aspectos específicos do tema]. Resultou na criação de [ferramentas/software] que podem ser utilizados por outros investigadores e profissionais na área. Foram publicados artigos em conferências e revistas de renome, destacando a relevância e o impacto do trabalho realizado:
+Smart-home devices also function largely as closed ecosystems that offer users little visibility into how their data is handled~\cite{hu2023}. Large-scale traffic measurements reveal that connected devices contact more third-party and support-party domains than first-party ones, with media and TV devices contacting the highest number of third-party destinations~\cite{jakaria2024}. Empirical studies further show that undisclosed, non-essential, and advertising-related data flows are routine~\cite{mandalari2021,iqbal2023}. For example, smart TVs from the two major platforms, Samsung and LG, have been observed running automatic content recognition (ACR) and transmitting viewing data even when used solely as an external display, stopping only when users locate and enable an opt-out~\cite{anselmi2024}. Neither the documentation nor the device itself, therefore, gives users a reliable account of what is actually shared.
+
+Yet the mere fact that a device communicates with a third party does not automatically constitute a privacy violation. According to the theory of contextual integrity, privacy depends on whether information flows are appropriate within a particular context, considering the actors involved, the information attributes, and the conditions governing its transmission~\cite{nissenbaum2004,abdi2021,frik2025}. Although contextual integrity provides a framework for reasoning about such norms, individuals may differ in how they interpret contextual norms and what they consider acceptable in practice~\cite{flemings2026}. Recent evidence points in the same direction: when smart-home users are shown their devices' data practices, whether those practices confirm their own expectations shapes their satisfaction with the device and their intention to keep using it~\cite{khatun2026}. Consequently, statistical normality is not equivalent to acceptability, and a generic reference can err in both directions: it may flag a third-party flow that a user accepts, and miss a routine one that the user would reject. A purely baseline-based intrusion detection system (IDS), for instance, may learn that a smart TV contacting an advertising server is normal behaviour and therefore never flag it as anomalous; yet, for a user who rejects the use of viewing data for advertising, that same communication is unacceptable.
+To address smart-home privacy and help users navigate these data flows, the research community and industry have explored three main classes of mechanisms, each with distinct strengths and limitations:
+
 \begin{itemize}
-    \item Referência do Artigo 1
-    \item Referência do Artigo 2
-    \item Referência do Artigo 3
+    \item \textbf{Generic network-level privacy and security mechanisms:} Tools such as anomaly-based IDSs, functional-necessity blockers, developer-declaration checkers, and tracker lists observe real device traffic~\cite{hu2023,mandalari2021,jin2022b,alaaraj2024}. However, these mechanisms rely on predefined or generic reference criteria---such as statistical normality, functional necessity, vendor declarations, or known tracking destinations---rather than assessing whether a particular information flow is acceptable to the individual user.
+
+    \item \textbf{User-configured traffic controls and dashboards:} Systems such as Aretha, HomeSnitch, and rule-based traffic monitors give users visibility into real device destinations or behaviours and allow them to define their own rules~\cite{seymour2020,oconnor2019,lola2023}. While they avoid universal judgements, they shift the burden of evaluating unfamiliar third parties and writing technical rules onto the user, who rarely has the time~\cite{seymour2020} or the expertise~\cite{lola2023} to keep up with flow-by-flow decisions; when such decisions become frequent, many users prefer to delegate them rather than make each one themselves~\cite{marky2024}. Systems that do apply user preferences to real device data, such as IoTWatcH and PFirewall, depend on vendor cooperation: access to the companion app's source code, or to the device-to-platform path through hubs and vendor APIs~\cite{babun2021,chi2021}. Data that a closed device sends directly to its manufacturer's cloud remains outside their reach.
+
+    \item \textbf{Personalized Privacy Assistants (PPAs):} Preference-aware assistants---including recent approaches powered by machine learning and large language models---aim to learn an individual's privacy preferences and notify, recommend, or decide on their behalf~\cite{marky2024,xu2025,flemings2026}. Yet the PPA approaches reviewed in Chapter~\ref{chap:SoA} primarily operate on declared policies, explicit permission requests, or hypothetical scenarios, rather than directly observing the communications produced by closed smart-home devices. Consequently, they generally receive information about a request or data-processing operation that is already described to them, whereas the smart-home setting requires reasoning from incomplete observations.
 \end{itemize}
 
-\section{Estrutura do Documento}
-Este documento está organizado em X capítulos. O Capítulo~\ref{chap:introduction} apresenta \ldots
+Bridging these lines of work raises a distinct challenge: judging an information flow whose relevant attributes cannot be fully established from what can be observed. This thesis refers to this limitation as \textit{observational uncertainty}. Acceptability judgements depend most on who receives the information and for what purpose, and also on what information it is; interaction logs, for instance, are judged more acceptable to share than audio or video~\cite{frik2025}. For a closed device observed through encrypted traffic, these attributes are knowable to different degrees. The destination can often be associated with an organisation from network metadata, although content delivery networks and cloud providers may conceal the actual recipient. The purpose can sometimes be inferred from the recipient's identity and from observable patterns, but only as a likely explanation. The information itself is rarely visible~\cite{jakaria2024,lola2023}. This differs from the uncertainty that recent PPAs address: they handle uncertainty about the \textit{user}, escalating requests whose acceptability they cannot predict~\cite{flemings2026}, but the request itself arrives already described. In a smart home, where vendors provide limited information about their data-processing practices~\cite{orlowski2025}, the assistant must also handle uncertainty about the \textit{flow}.
+
+Taken together, these limitations reveal a gap between observing actual smart-home network communications and assessing their acceptability against an individual's contextual privacy expectations. Existing mechanisms either evaluate communications against generic reference criteria, require users to configure and maintain their own rules, depend on vendor cooperation to access device data, or operate on descriptions of data-processing activities rather than observations of actual device behaviour. What remains insufficiently explored is how a PPA can bridge these perspectives by assessing observable network communications against individual privacy preferences, while accounting for the uncertainty inherent in network-level observations. Such an approach must distinguish between what can be established from available evidence and what can only be inferred, communicating these limitations clearly enough to support informed decisions by non-expert users.
+
+Against this background, this thesis investigates how a user-centred PPA can assess smart-home network communications against an individual's contextual privacy preferences under conditions of incomplete observability. The objective is not to determine whether a communication is universally private or malicious, but to help individuals understand whether observed device behaviour aligns with their privacy expectations.
+
+\section{Objectives}
+\label{sec:objectives}
+
+
+\section{Contributions}
+\label{sec:contributions}
 
 
 
+\section{Document Structure}
+\label{sec:structure}
+The remainder of this document is organised as follows.
+
+
+
+Chapter~\ref{chap:SoA} reviews the state of the art. It describes smart homes as a data ecosystem and what connected devices are observed to send, introduces contextual integrity as a basis for judging the acceptability of information flows, and examines user-centric privacy management, Personalized Privacy Assistants and how they decide, and network-level mechanisms that assess real device traffic. The chapter ends with a comparison of these bodies of work and the research gap this thesis addresses.
+
+Chapter~\ref{chap:approach} presents the proposed approach. It defines the privacy preference model and its elicitation, describes what can and cannot be established about an information flow from network evidence, and specifies how flows are assessed against the user's preferences and how each assessment, its evidence and its uncertainty are explained.
+
+Chapter~\ref{chap:implementation} describes the implementation of the prototype and the laboratory testbed used to observe real smart-home devices.
+
+Chapter~\ref{chap:evaluation} reports the evaluation of the assistant on the testbed and in a controlled user study with non-expert participants, and discusses the results in light of the research questions.
+
+Chapter~\ref{chap:conclusion} concludes the thesis, summarising the answers to the research questions and the contributions, discussing limitations, and outlining future work, including support for multiple household stakeholders and the adaptation of privacy preferences over time.
